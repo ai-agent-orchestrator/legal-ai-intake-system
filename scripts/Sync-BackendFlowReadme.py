@@ -3,7 +3,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 source = ROOT / 'docs/presentation-2026-10-25/BACKEND_CONCRETE_FLOWS.md'
-readme = ROOT / 'README.md'
+readme = ROOT / 'README.ko.md'
 start = '<!-- BACKEND_CONCRETE_FLOWS:START -->'
 end = '<!-- BACKEND_CONCRETE_FLOWS:END -->'
 body = source.read_text(encoding='utf-8').split('## 1.', 1)[1].split('## 코드 대조 진입점', 1)[0]
