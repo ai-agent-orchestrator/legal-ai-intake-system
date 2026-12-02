@@ -1,5 +1,7 @@
 # PM 포지셔닝·보안·운영 핵심 소개 - 편집 원본
 
+> **확장 방향 변경:** memvid를 테스트한 결과 불안정성이 확인되어, RAG 기반 검색·생성 구조로 전환할 계획입니다.
+
 README 핵심 내용을 담은 다크 태블릿용 7쪽입니다. 제품 소개의 입력 예시와 별도로, PM 설계 판단과 보안·운영 가치를 설명합니다.
 재생성: `python scripts/Build-ProductIntroduction.py --source docs/presentation-2026-10-25/04_PM_SECURITY_CORE.md --output docs/presentation-pdfs/PM_SECURITY_CORE_DARK_TABLET.pdf --generic`.
 
@@ -39,7 +41,7 @@ README 핵심 내용을 담은 다크 태블릿용 7쪽입니다. 제품 소개�
 결과: 원인과 조치 후보 확인
 ### 확장
 과제: 심층 검색·전달·후속 연락
-12월 계획: memvid 메모리 계층·Python
+12월 계획: RAG 검색·생성 계층·Python
 카카오톡·이메일 연계 검토
 
 ## PM Multi-Layer Analysis

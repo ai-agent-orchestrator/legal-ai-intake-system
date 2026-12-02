@@ -1,5 +1,7 @@
 # API 기능서 flow 및 기능mapping표
 
+> **확장 방향 변경:** memvid를 테스트한 결과 불안정성이 확인되어, RAG 기반 검색·생성 구조로 전환할 계획입니다.
+
 > **2026-10-23 D01/D02 완료:** 새 버전·요청 키·복합 UNIQUE를 ERD/API 표에 반영하고 실제 MySQL 대상 컬럼8개/UNIQUE2개 이행 및 백업 복원을 확인했다. 앱8080은 기존 데이터를 보존한 최신 파일 H2 실행본이다. 아래 과거의 ‘MySQL 미검증/구버전 서버’ 기록은 [현재 DB·실행본 검수서](DB_DEPLOYMENT_REVIEW_2026-10-23.md)로 갱신한다.
 
 > 2026-10-23 운영자 권한 완료: C12~C15·C17~C20 업무8개 API는 ADMIN Bearer JWT 필수다. React 관리자 로그인·P01 확인·로그아웃·인증 실패 시 자료 제거를 연결했다. C16·guardtimeseries는 ADMIN Basic 유지. 아래 공개 접근 판정은 당시 검수 기록으로 읽는다. [최신 인증 계약·225/46 및 실제 브라우저 검증](OPERATOR_ADMIN_AUTH_REVIEW_2026-10-23.md).
@@ -80,7 +82,7 @@ flowchart TD
     Backend --> Metrics["Metric · Trace 관측<br/>DB 이력과 구분 · MeterRegistry"]
     Metrics --> Monitor["C16 Prometheus · ADMIN Basic<br/>화면11·13에서 재사용"]
     Monitor --> Observability["화면13 AI 위험 요약<br/>C16 지표 + C17 저장된 요청 점수<br/>요청별 위험 / 대화 누적 위험의 두 기준"]
-    Backend -. "향후 확장" .-> Future["memvid 메모리 계층 / 기간·코호트 분석"]
+    Backend -. "향후 확장" .-> Future["RAG 검색·생성 계층 / 기간·코호트 분석"]
     classDef implemented fill:#eaf2ff,stroke:#3465a4,color:#102544
     classDef planned fill:#fff4dc,stroke:#b7791f,stroke-dasharray:5 5,color:#5b3b12
     classDef data fill:#edf8ed,stroke:#38803c,color:#173c20

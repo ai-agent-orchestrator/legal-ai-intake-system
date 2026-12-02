@@ -18,7 +18,7 @@ Legal intake is the application domain. The central engineering work is the back
 | Reliability | Stop downstream processing on rejection; handle retries, stale writes, cancellation, and partial search results |
 | Operations | Role-based workspaces, reason codes, incident review, cost metrics, and risk time series |
 | Stack | Java 21, Spring Boot, Spring Security, JPA, React, Micrometer, and Prometheus |
-| Direction | Extending to a Spring Boot + FastAPI hybrid with a memvid memory layer; commercial release planned |
+| Direction | Moving to a Spring Boot + FastAPI hybrid with RAG after memvid testing showed instability; commercial release planned |
 
 This is a prototype with documented experiments and limitations. It does not claim production readiness, legal-advice accuracy, or a provider-enforced spending ceiling.
 
@@ -183,13 +183,13 @@ Observability       → reason codes, metrics, risk history, operator review
 
 ## Direction: Commercial Extension
 
-This repository is a documented prototype of the AI-call backbone. Development continues on a **Spring Boot + FastAPI hybrid with a memvid memory layer**, with a commercial release planned.
+This repository is a documented prototype of the AI-call backbone. Testing showed instability in memvid, so further development will move to a **Spring Boot + FastAPI hybrid with RAG**, with a commercial release planned.
 
 | Layer | Role |
 |---|---|
 | **Spring Boot** | Single boundary for authentication, role-based access, business transactions, and policy and cost enforcement. Carries over the current implementation. |
 | **FastAPI (Python)** | AI processing, retrieval, and memory adapters, connected to Spring only through narrow, explicit JSON contracts. |
-| **memvid** | Evidence-oriented memory layer: answers carry sources and update dates, and reads stay within the caller's permissions. Chosen over a separate vector-database RAG stack for its lighter operational footprint and simpler adoption. |
+| **RAG (planned replacement for memvid)** | Testing showed instability in memvid, so the evidence-oriented retrieval and generation layer will move to RAG. Answers will carry sources and update dates, and reads will stay within the caller's permissions. |
 
 **Principles**
 
@@ -213,9 +213,9 @@ The most valuable learning was to trace a feature beyond its happy path: where i
 
 1. **Deepen Top–Middle–Bottom understanding.** Trace API → Controller → Service/Policy → persistence/external calls → response/metrics, and explain normal, failed, and blocked paths.
 2. **Extend security with Python actions.** Start with small NeMo policy-checking/masking actions and verify timeouts, errors, and the contract with existing Spring controls.
-3. **Build a small, source-grounded memory workflow on memvid.** Begin with official procedures, forms, and FAQs; show sources and document dates; limit answers when evidence is insufficient. Expand later to permission-filtered internal documents and retrieval-injection tests.
+3. **Build a small, source-grounded retrieval and generation workflow with RAG.** Begin with official procedures, forms, and FAQs; show sources and document dates; limit answers when evidence is insufficient. Expand later to permission-filtered internal documents and retrieval-injection tests.
 4. **Harden the deployment boundary.** HTTPS, production frontend hosting, managed secrets, durable data/budgets, and cross-device regression remain separate from a local demo.
 
-Python actions, the memvid memory layer, automated follow-up messaging, and measured post-consultation conversion are future work, not completed features.
+Python actions, the RAG layer, automated follow-up messaging, and measured post-consultation conversion are future work, not completed features.
 
 **The goal is an AI service whose decisions, failures, and costs an operator can understand.**
