@@ -6,23 +6,25 @@
 
 ## 목차
 
-1. [PM Positioning](#pm-positioning)
-2. [PM Multi-Layer Analysis](#pm-multi-layer-analysis)
-3. [Problem → Solution](#problem--solution)
-4. [Security Architecture](#security-architecture)
-5. [차단 이유를 읽을 수 있어야 합니다](#차단-이유를-읽을-수-있어야-합니다)
-6. [Product Introduction](#product-introduction)
-7. [핵심 기능 Flow](#핵심-기능-flow)
-8. [백엔드 구체적 흐름](#백엔드-구체적-흐름)
-9. [핵심 API](#핵심-api)
-10. [쉬운 운영 관리 · Boards](#쉬운-운영-관리--boards)
-11. [직관적인 실시간 보안 관측·대응 시스템](#직관적인-실시간-보안-관측대응-시스템)
-12. [Current Implementation](#current-implementation)
-13. [Core Message](#core-message)
-14. [이번 설계의 의미](#이번-설계의-의미)
-15. [확장 개발 · 상용화 방향](#확장-개발--상용화-방향)
+1. [★ PM Positioning](#pm-positioning)
+2. [★ PM Multi-Layer Analysis](#pm-multi-layer-analysis)
+3. [★ Problem → Solution](#problem--solution)
+4. [★ Security Architecture](#security-architecture)
+5. [★ 차단 이유를 읽을 수 있어야 합니다](#차단-이유를-읽을-수-있어야-합니다)
+6. [★ Product Introduction](#product-introduction)
+7. [★ 핵심 기능 Flow](#핵심-기능-flow)
+8. [★ 백엔드 구체적 흐름](#백엔드-구체적-흐름)
+9. [★ 핵심 API](#핵심-api)
+10. [★ 쉬운 운영 관리 · Boards](#쉬운-운영-관리--boards)
+11. [★ 직관적인 실시간 보안 관측·대응 시스템](#직관적인-실시간-보안-관측대응-시스템)
+12. [★ Current Implementation](#current-implementation)
+13. [★ Core Message](#core-message)
+14. [★ 이번 설계의 의미](#이번-설계의-의미)
+15. [★ 확장 개발 · 상용화 방향](#확장-개발--상용화-방향)
 
-## PM Positioning
+<a id="pm-positioning"></a>
+
+## 1. ★ PM Positioning
 
 법률 문의를 상담 준비로 연결하고, AI의 보안·비용까지 운영할 수 있도록 설계한 PM 중심 프로젝트입니다.
 
@@ -30,7 +32,9 @@
 
 [PM·보안·운영 핵심 PDF](docs/presentation-pdfs/PM_SECURITY_CORE_DARK_TABLET.pdf)
 
-## PM Multi-Layer Analysis
+<a id="pm-multi-layer-analysis"></a>
+
+## 2. ★ PM Multi-Layer Analysis
 
 하나의 서비스를 **시장·의뢰인·변호사·기술·보안·운영**의 여섯 관점으로 나누어 설계했습니다.
 
@@ -45,11 +49,15 @@
 
 전환 손실 감소는 제품 가설입니다. 현재 집계만으로 실제 전환율 개선을 입증했다고 설명하지 않습니다.
 
-## Problem → Solution
+<a id="problem--solution"></a>
+
+## 3. ★ Problem → Solution
 
 ![시장·UX·기술·보안·운영·확장 관점의 Problem → Solution](docs/presentation-pdfs/assets/PM_PROBLEM_SOLUTION.png)
 
-## Security Architecture
+<a id="security-architecture"></a>
+
+## 4. ★ Security Architecture
 
 | 통제 | 핵심 역할 |
 |---|---|
@@ -61,7 +69,9 @@
 
 화면13은 **요청 위험 패턴 80점 차단 권고**와 **대화 누적 100점 등 세션 제한**을 구분해 보여줍니다.
 
-## 차단 이유를 읽을 수 있어야 합니다
+<a id="차단-이유를-읽을-수-있어야-합니다"></a>
+
+## 5. ★ 차단 이유를 읽을 수 있어야 합니다
 
 운영자는 **HTTP 상태 + 정책 사유 + 세부 사유 + 보호 결과**를 함께 확인합니다.
 
@@ -74,13 +84,15 @@
 
 AI 응답은 HTTP200이어도 `blocked`·`fallback`과 사유 필드를 함께 확인합니다. 개인정보 마스킹은 지원 패턴·필드 범위에 적용합니다.
 
-## Product Introduction
+<a id="product-introduction"></a>
+
+## 6. ★ Product Introduction
 
 **고객은 선택하고, 챗봇은 정리한다.**
 
 문의 목적·사건 유형·당사자 위치·핵심 사실·보유 자료·다음 단계를 입력하면, 규칙·템플릿으로 문의 유형과 준비 자료를 안내합니다. 초기 안내는 LLM을 호출하지 않으며, 저장된 검색 조건을 활용하는 검색문 구성·관련성 설명을 별도 LLM 단계로 연결했습니다.
 
-[제품 설명 PDF](docs/presentation-pdfs/PRODUCT_INTRODUCTION_DARK_TABLET.pdf)
+**[★ 제품 설명 PDF 다운로드](docs/presentation-pdfs/PRODUCT_INTRODUCTION_DARK_TABLET.pdf?raw=true)**
 
 | 사용자 | 사용하는 기능 |
 |---|---|
@@ -88,14 +100,18 @@ AI 응답은 HTTP200이어도 `blocked`·`fallback`과 사유 필드를 함께 �
 | LAWYER | 배정 문의 → 자료 확인 → 상태·내부 메모 |
 | ADMIN | 전체 현황·배정 → 보안·비용 → 화면13 위험 요약 |
 
-## 핵심 기능 Flow
+<a id="핵심-기능-flow"></a>
+
+## 7. ★ 핵심 기능 Flow
 
 [![핵심 기능 Flow: 고객 입력에서 변호사 검토, 운영 현황까지](docs/diagrams/intake-core-flow-ko.png)](docs/diagrams/intake-core-flow-ko.svg)
 
 변협 전용 API가 아닌 네이버 공개 웹 검색입니다. 내부 상담 메모는 USER 응답에서 제외하며, 개인정보 마스킹은 지원 패턴에 적용합니다.
 
 <!-- BACKEND_CONCRETE_FLOWS:START -->
-## 백엔드 구체적 흐름
+<a id="백엔드-구체적-흐름"></a>
+
+## 8. ★ 백엔드 구체적 흐름
 
 HTTP 진입점 → 서비스·정책 → 저장·응답·관측을 세 흐름으로 연결했습니다. 현재 소스 기준이며 새 실행 검수 결과는 아닙니다.
 
@@ -127,7 +143,9 @@ HTTP 진입점 → 서비스·정책 → 저장·응답·관측을 세 흐름으
 [편집 원본·코드 대조 진입점](docs/presentation-2026-10-25/BACKEND_CONCRETE_FLOWS.md) · [제품 소개 PDF 11~13쪽](docs/presentation-pdfs/PRODUCT_INTRODUCTION_DARK_TABLET.pdf)
 <!-- BACKEND_CONCRETE_FLOWS:END -->
 
-## 핵심 API
+<a id="핵심-api"></a>
+
+## 9. ★ 핵심 API
 
 | 기능 | 번호 | HTTP API |
 |---|---|---|
@@ -146,7 +164,9 @@ HTTP 진입점 → 서비스·정책 → 저장·응답·관측을 세 흐름으
 
 업무 API의 JWT·역할/문의 접근 권한과 C16의 별도 ADMIN Basic 인증을 구분합니다. 운영 집계는 실데이터, 상담 후 전환·이탈 사유는 별도 더미 시연입니다.
 
-## 쉬운 운영 관리 · Boards
+<a id="쉬운-운영-관리--boards"></a>
+
+## 10. ★ 쉬운 운영 관리 · Boards
 
 마케팅·보안 현황 처리·고객·변호사 업무를 역할별 보드로 쉽게 관리합니다.
 
@@ -157,7 +177,9 @@ HTTP 진입점 → 서비스·정책 → 저장·응답·관측을 세 흐름으
 | **고객 보드** | 선택형 문의 접수·준비 자료 안내·검색 요청 |
 | **변호사 보드** | 배정 문의·사건 자료 검토, 상태·내부 상담 메모 관리 |
 
-## 직관적인 실시간 보안 관측·대응 시스템
+<a id="직관적인-실시간-보안-관측대응-시스템"></a>
+
+## 11. ★ 직관적인 실시간 보안 관측·대응 시스템
 
 **관측 → 위험 근거 확인 → 운영자 판단 → Incident 확인·종결**로 이어집니다.
 
@@ -167,7 +189,9 @@ C16 현재 지표·C17 위험 이력·Prometheus 시계열을 연결해 반복 �
 
 문의 단계별 집계만으로 실제 전환율·이탈률을 계산하지 않습니다. 실제 측정에는 고객 여정·상담 결과·수집 기준이 필요합니다.
 
-## Current Implementation
+<a id="current-implementation"></a>
+
+## 12. ★ Current Implementation
 
 ```text
 Minimal Legal Intake Flow
@@ -199,7 +223,9 @@ Metric
 
 각 PDF는 **실험 번호·제목 → 확인 의미 → 관측 결과 → 원본 캡처 → 비용·OpenAI 사용량 대조** 순서로 읽습니다. [전체 실험·결과 매칭표](docs/presentation-pdfs/EXPERIMENT_RESULT_MAPPING.md)에서 증거를 찾을 수 있습니다. 모의 장부와 실제 공급자 사용량을 구분하며, 기록이 없는 B1·C1-300은 미검증으로 남겼습니다.
 
-## Core Message
+<a id="core-message"></a>
+
+## 13. ★ Core Message
 
 ```text
 고객은 선택하고, 챗봇은 정리하며,
@@ -207,13 +233,17 @@ Metric
 운영자는 metric으로 관찰한다.
 ```
 
-## 이번 설계의 의미
+<a id="이번-설계의-의미"></a>
+
+## 14. ★ 이번 설계의 의미
 
 최근 기업용 AI에서는 모델 활용과 함께 정책에 따른 사용 통제, 개인정보 보호, 비용 관리와 운영 관측을 중요하게 다루고 있습니다. [OpenAI의 보안·운영 구성](https://learn.chatgpt.com/docs/enterprise/security-cookbook)과 [Claude의 관리자 분석·비용 관리 기능](https://claude.com/resources/articles/giving-admins-more-visibility-and-control-over-claude-usage-and-spend)에서도 이러한 방향을 확인할 수 있습니다.
 
 이번 프로젝트에서는 Fixed Guard, Dynamic Guard, Privacy Output Guard, Cost Control을 모듈로 나누고, reasonCode·Metric·운영 조회 API로 처리 결과를 확인할 수 있도록 설계·구현했습니다. 법률 문의 서비스에 이 구조를 적용하면서, 기업용 AI에서 중요하게 다루는 통제와 관측의 기초 구조를 직접 설계하고 구현해본 데 의미가 있습니다.
 
-## 확장 개발 · 상용화 방향
+<a id="확장-개발--상용화-방향"></a>
+
+## 15. ★ 확장 개발 · 상용화 방향
 
 현재 저장소는 법률 문의 접수와 AI 호출 통제(보안·비용·관측)를 검증한 프로토타입입니다. 이 기반 위에 **Spring Boot + FastAPI 하이브리드 + memvid** 구조로 확장 개발을 진행하고 있으며, 상용 서비스 출시를 목표로 합니다.
 
