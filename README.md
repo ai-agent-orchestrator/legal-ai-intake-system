@@ -1,218 +1,218 @@
 # Security-Aware Legal AI Intake System
 
+**English** | [한국어](README.ko.md)
+
 <!-- PROJECT_EVOLUTION:START -->
-## 적용 개발 원칙과 프로젝트 발전 순서
+## Development Principles and Project Evolution
 
-**기존 10가지 AI Technical PM 운영 원칙으로 개발한 1·2·3 프로젝트를 기반으로, 진화한 designed + grilled + feedbacked Loop + Graph 방법론을 적용해 Legal AI 2차 상업화 개발을 진행할 계획입니다.** 기존 개발 결과물과 새로운 방법론·후속 개발안을 아래 순서로 연결합니다.
+**Projects 1, 2 and 3 were built with the original 10 AI Technical PM operating principles. Building on them, the plan is to apply the evolved designed + grilled + feedbacked Loop + Graph methodology to the second-stage commercial development of Legal AI.** The table below connects the existing work, the new methodology and the follow-up plan in order.
 
-| 순서 | 원칙·저장소 | 핵심 개발 내용과 발전 방향 |
+| Step | Principle / repository | Key work and direction |
 |---|---|---|
-| **0. 적용 개발 원칙** | [**AI Technical PM Operating Principles**](https://github.com/ai-agent-orchestrator/ai-technical-pm-checklist#ai-technical-pm-operating-principles) | 기술 PM·시장 중심 포지셔닝, AI 시대 개발 방식, 초반 유연·후반 확정, 개발·운영·검증의 균형을 적용합니다. 전체·중간·세부 구조를 이해하고, 이벤트를 코드에 연결하며, 모듈별 완료 검증·오류 시 중단·최종 산출물 구축까지 이어지는 **10가지 운영 원칙**입니다. |
-| **1차 개발 묶음 · 1~3** | **기존 10가지 운영 원칙 적용** | 아래 세 공개 프로젝트는 0번 운영 원칙을 적용해 개발한 결과물입니다. 서비스 기반 구축 → Python 기능 확장·검증 → 재사용 RAG·리서치 모듈로 이어집니다. |
-| **1. 법률 AI 서비스 기반** | [**legal-ai-intake-system**](https://github.com/ai-agent-orchestrator/legal-ai-intake-system#readme) | **Spring Boot 기반 법률 접수·상담 준비 프로토타입.** 선택형 접수·사건 분류·준비 자료·공개 정보 검색, 변호사 배정·상태·내부 메모를 연결했습니다. 인증·역할/문의 접근 권한, 입력·세션·출력 보안, 개인정보 마스킹·비용 통제, 운영·마케팅 집계와 위험 이력·Incident·지표 관측을 함께 정리했습니다. [최종 보고서 PDF](https://github.com/ai-agent-orchestrator/legal-ai-intake-system/blob/main/docs/presentation-pdfs/LEGAL_AI_INTAKE_TEAM_PROJECT_REPORT_FINAL_2026-10-26.pdf). |
-| **2. Python 기능 확장·검증** | [**legal-intake-fastapi-lab**](https://github.com/ai-agent-orchestrator/legal-intake-fastapi-lab#readme) | **FastAPI 단독에서 접수·비동기 안내·법률 마케팅을 검증.** 보안 action 9개(문맥·세션 위험·입력 정책·마스킹·실행 용량·예산·출력 정책·마케팅 검토·위험 기록), 용량 확보→예산 예약→호출→정산→반환을 연결했습니다. 게시글·후기·M01 요약·M02 답변 초안까지 **11개 API**로 제한하며, 검사한 초안만 제공하고 자동 외부 게시하지 않습니다. 검색·RAG는 3번 저장소로 분리합니다. |
-| **3. 재사용 RAG·리서치 설계** | [**langchain-rag-research-agent**](https://github.com/ai-agent-orchestrator/langchain-rag-research-agent#readme) | **구 `python-memvid-guardrail`에서 확장한 검색·브리프·리서치 모듈.** memvid는 테스트 환경에서 쓰기가 불안정해 **Chroma 기반 RAG를 개발 기본값**으로 확정했습니다. 키워드+벡터 하이브리드 검색·리랭킹, 보호 구간·토큰 예산·근거 없으면 생성 중단을 설계했습니다. **LangGraph State·엣지**가 분기·재시도·중단·비용을 통제하고, 리서치는 계획→찬성·반대·한계 검색→추출·비교→누락 재검색→작성·검증으로 분업합니다. 도메인 필터와 보안 어댑터를 분리하고, **골든룰 엣지·유사도·놀람도 세 신호**는 공개 구조만 제공합니다. 보정 가중치·게이트와 후속 엔진 개발은 비공개이며, 합성·규칙 기반 시험과 실제 모델 품질 검증은 구분합니다. |
-| **방법론 진화 · 2차 개발에 적용** | [**designed + grilled + feedbacked Loop + Graph**](https://github.com/ai-agent-orchestrator/ai-agent-orchestrator/blob/main/README.md) | 1~3의 개발 경험을 바탕으로 설계→질문·검증→계획→피드백→전체 구조 재검토→구현을 반복합니다. `/draft → /grillme → /plan → /feedback → /zoomout → /nightcoding` 루프와 모듈·의존 관계·검증 경로를 연결한 Graph로 모듈 검증과 전체 통합·리팩토링을 함께 수행할 계획입니다. [방법론 소개·시각 자료](https://github.com/ai-agent-orchestrator/ai-agent-orchestrator/blob/main/README.md) · [Loop + Graph 가이드](https://github.com/ai-agent-orchestrator/ai-agent-orchestrator/blob/main/docs/loop-graph-dark.pdf). |
-| **2차 개발안 · Legal AI 상업화** | **Spring + FastAPI 통합 → [legal-ai-intake-final](https://github.com/ai-agent-orchestrator/legal-ai-intake-final) (비공개 · 상업화)** | **Spring + FastAPI 통합·비공개 상용화 단계는 Legal AI 2차 개발안에 해당하며, 실제 개발 저장소는 [legal-ai-intake-final](https://github.com/ai-agent-orchestrator/legal-ai-intake-final) (비공개 · 상업화)입니다.** 위의 진화한 **Loop + Graph 방법론을 적용해 개발할 계획**이며, 1~3에서 검증한 보안·검색 모듈을 재사용해 Spring 인증·인가·업무 경계와 FastAPI AI 처리를 연결합니다(`spring-fastapi-async-refactor` 후속 방향). 도메인 온톨로지·자체 DB·다층 보안을 갖춘 Legal AI로 발전시키는 후속 개발·출시 계획입니다. [Legal AI의 위치와 공통 개발 기반](https://github.com/ai-agent-orchestrator/ai-agent-orchestrator/blob/main/README.md). |
+| **0. Applied development principles** | [**AI Technical PM Operating Principles**](https://github.com/ai-agent-orchestrator/ai-technical-pm-checklist#ai-technical-pm-operating-principles) | Technical-PM and market-driven positioning, development practices for the AI era, flexibility early and commitment late, and a balance of development, operations and verification. These **10 operating principles** cover understanding the top, middle and detailed structure, connecting events to code, verifying each module's completion, stopping on errors and building the final deliverable. |
+| **First development set · 1–3** | **Built with the original 10 operating principles** | The three public projects below apply the principles from step 0. They progress from a service foundation, to Python feature extension and verification, to a reusable RAG and research module. |
+| **1. Legal AI service foundation** | [**legal-ai-intake-system**](https://github.com/ai-agent-orchestrator/legal-ai-intake-system#readme) | **A Spring Boot prototype for legal intake and consultation preparation.** It connects guided intake, case classification, preparation materials, public-information search, lawyer assignment, status and internal notes. It also covers authentication, role and inquiry access control, input/session/output security, personal-data masking, cost control, operations and marketing summaries, and observability for risk history, incidents and metrics. [Final report PDF (Korean)](https://github.com/ai-agent-orchestrator/legal-ai-intake-system/blob/main/docs/presentation-pdfs/LEGAL_AI_INTAKE_TEAM_PROJECT_REPORT_FINAL_2026-10-26.pdf). |
+| **2. Python extension and verification** | [**legal-intake-fastapi-lab**](https://github.com/ai-agent-orchestrator/legal-intake-fastapi-lab#readme) | **Verifies intake, asynchronous guidance and legal marketing on FastAPI alone.** It connects nine security actions (context, session risk, input policy, masking, execution capacity, budget, output policy, marketing review, risk record) with the flow acquire capacity → reserve budget → call → settle → release. The scope is capped at **11 APIs**, including posts, reviews, the M01 summary and the M02 reply draft. Only checked drafts are returned, with no automatic external publishing. Search and RAG live in repository 3. |
+| **3. Reusable RAG and research design** | [**langchain-rag-research-agent**](https://github.com/ai-agent-orchestrator/langchain-rag-research-agent#readme) | **Search, briefing and research modules extended from the former `python-memvid-guardrail`.** Because memvid writes were unstable in the test environment, **Chroma-based RAG is the development default**. The design includes keyword + vector hybrid search and reranking, protected spans, token budgets and stopping generation when there is no evidence. **LangGraph State and edges** control branching, retries, stops and cost. Research is divided into plan → search for supporting, opposing and limiting evidence → extract and compare → search again for gaps → write and verify. Domain filters are separated from security adapters. For the **three signals (golden-rule edge, similarity, surprisal)** only the public structure is provided. Calibrated weights, gates and later engine work are private, and synthetic or rule-based tests are kept distinct from real-model quality verification. |
+| **Evolved methodology · applied to stage 2** | [**designed + grilled + feedbacked Loop + Graph**](https://github.com/ai-agent-orchestrator/ai-agent-orchestrator/blob/main/README.md) | Based on the experience from 1–3, it repeats design → questioning and verification → planning → feedback → whole-structure review → implementation. The plan is to combine the `/draft → /grillme → /plan → /feedback → /zoomout → /nightcoding` loop with a Graph of modules, dependencies and verification paths, so that module verification and whole-system integration and refactoring proceed together. [Methodology and visuals](https://github.com/ai-agent-orchestrator/ai-agent-orchestrator/blob/main/README.md) · [Loop + Graph guide](https://github.com/ai-agent-orchestrator/ai-agent-orchestrator/blob/main/docs/loop-graph-dark.pdf). |
+| **Stage 2 plan · Legal AI commercialization** | **Spring + FastAPI integration → [legal-ai-intake-final](https://github.com/ai-agent-orchestrator/legal-ai-intake-final) (private · commercial)** | **The Spring + FastAPI integration and private commercialization step is the second-stage Legal AI plan, and its development repository is [legal-ai-intake-final](https://github.com/ai-agent-orchestrator/legal-ai-intake-final) (private · commercial).** It is **planned to be developed with the evolved Loop + Graph methodology** above, reusing the security and search modules verified in 1–3 and connecting Spring authentication, authorization and business boundaries with FastAPI AI processing (the follow-up direction of `spring-fastapi-async-refactor`). This is a follow-up development and release plan to grow it into a Legal AI with a domain ontology, its own database and layered security. [Where Legal AI fits and the shared development foundation](https://github.com/ai-agent-orchestrator/ai-agent-orchestrator/blob/main/README.md). |
 
-### 방법론의 진화와 Legal AI 2차 개발안
+### Methodology Evolution and the Stage 2 Legal AI Plan
 
-[![경험을 기반으로 Loop + Graph를 갱신하며 다음 개발·상업화에 적용하는 발전 흐름](assets/methodology/loop-graph-evolution.png)](assets/methodology/loop-graph-evolution.png)
+[![Evolution flow: updating Loop + Graph from experience and applying it to the next development and commercialization](assets/methodology/loop-graph-evolution.png)](assets/methodology/loop-graph-evolution.png)
 
-[![designed + grilled + feedbacked Loop + Graph를 공통 기반으로 하는 Multi-Agent Core·Legal AI·Medical AI](assets/methodology/three-domains-loop-graph.png)](assets/methodology/three-domains-loop-graph.png)
+[![Multi-Agent Core, Legal AI and Medical AI on the shared designed + grilled + feedbacked Loop + Graph foundation](assets/methodology/three-domains-loop-graph.png)](assets/methodology/three-domains-loop-graph.png)
 
-**이 문서의 2차 개발안은 두 번째 그림의 Legal AI 영역입니다.** 기존 1~3의 결과물을 재사용하고, 진화한 방법론을 적용해 Spring + FastAPI 통합과 별도 비공개 Legal AI 상업화 개발로 이어갈 계획입니다. [방법론 원문](https://github.com/ai-agent-orchestrator/ai-agent-orchestrator/blob/main/README.md)
+**The stage 2 plan in this document is the Legal AI area of the second diagram.** The plan is to reuse the results of 1–3, apply the evolved methodology, and continue into Spring + FastAPI integration and a separate private commercial Legal AI. [Methodology source](https://github.com/ai-agent-orchestrator/ai-agent-orchestrator/blob/main/README.md)
 
 <!-- PROJECT_EVOLUTION:END -->
 
-> 고객은 선택하고, 챗봇은 정리하며, 운영자는 근거를 보고 통제합니다.
+> Clients choose, the chatbot organizes, and operators control with evidence.
 
-**최종 자료:** [팀 프로젝트 결과보고서 PDF · 76쪽](docs/presentation-pdfs/LEGAL_AI_INTAKE_TEAM_PROJECT_REPORT_FINAL_2026-10-26.pdf) · [보고서 목차·편집 원본](docs/presentation-2026-10-25/FINAL_REPORT_STRUCTURE.md)
+**Final materials:** [Team project report PDF · 76 pages (Korean)](docs/presentation-pdfs/LEGAL_AI_INTAKE_TEAM_PROJECT_REPORT_FINAL_2026-10-26.pdf) · [Report outline and editable source](docs/presentation-2026-10-25/FINAL_REPORT_STRUCTURE.md)
 
-## 목차
+## Contents
 
 1. [★ PM Positioning](#pm-positioning)
 2. [★ PM Multi-Layer Analysis](#pm-multi-layer-analysis)
 3. [★ Problem → Solution](#problem--solution)
 4. [★ Security Architecture](#security-architecture)
-5. [★ 차단 이유를 읽을 수 있어야 합니다](#차단-이유를-읽을-수-있어야-합니다)
+5. [★ Block Reasons Must Be Readable](#readable-block-reasons)
 6. [★ Product Introduction](#product-introduction)
-7. [★ 핵심 기능 Flow](#핵심-기능-flow)
-8. [★ 백엔드 구체적 흐름](#백엔드-구체적-흐름)
-9. [★ 핵심 API](#핵심-api)
-10. [★ 쉬운 운영 관리 · Boards](#쉬운-운영-관리--boards)
-11. [★ 직관적인 실시간 보안 관측·대응 시스템](#직관적인-실시간-보안-관측대응-시스템)
+7. [★ Core Feature Flow](#core-feature-flow)
+8. [★ Concrete Backend Flows](#backend-flows)
+9. [★ Core API](#core-api)
+10. [★ Easy Operations · Boards](#boards)
+11. [★ Intuitive Real-Time Security Observability and Response](#security-observability)
 12. [★ Current Implementation](#current-implementation)
 13. [★ Core Message](#core-message)
-14. [★ 이번 설계의 의미](#이번-설계의-의미)
-15. [★ 확장 개발 · 상용화 방향](#확장-개발--상용화-방향)
+14. [★ What This Design Means](#design-significance)
+15. [★ Expansion and Commercialization](#expansion)
 
 <a id="pm-positioning"></a>
 
 ## 1. ★ PM Positioning
 
-법률 문의를 상담 준비로 연결하고, AI의 보안·비용까지 운영할 수 있도록 설계한 PM 중심 프로젝트입니다.
+A PM-led project designed to turn legal inquiries into consultation preparation, and to make AI security and cost operable.
 
-**시장 문제 → 선택형 UX → 보안·비용 통제 → 운영 관측**을 하나의 흐름으로 연결했습니다.
+It connects **market problem → guided-choice UX → security and cost control → operational observability** in one flow.
 
-[PM·보안·운영 핵심 PDF](docs/presentation-pdfs/PM_SECURITY_CORE_DARK_TABLET.pdf)
+[PM, security and operations core PDF (Korean)](docs/presentation-pdfs/PM_SECURITY_CORE_DARK_TABLET.pdf)
 
 <a id="pm-multi-layer-analysis"></a>
 
 ## 2. ★ PM Multi-Layer Analysis
 
-하나의 서비스를 **시장·의뢰인·변호사·기술·보안·운영**의 여섯 관점으로 나누어 설계했습니다.
+One service, designed from six perspectives: **market, client, lawyer, engineering, security and operations**.
 
-| 관점 | 설계에 반영한 내용 |
+| Perspective | How the design addresses it |
 |---|---|
-| **시장** | 초기 문의를 구조화해 상담 준비로 연결하고, 전환 손실 감소 가설을 검증할 기반을 만듭니다. |
-| **의뢰인** | 법률 유형을 몰라도 선택할 수 있도록 짧은 설명·선택형 질문·준비 자료 안내를 제공합니다. |
-| **변호사** | 사건 유형·당사자·자료를 상담 전에 확인해 기본 사실 확인과 쟁점 검토를 돕습니다. |
-| **기술** | 입력·응답 계약을 정형화하고 DTO 검증·사유 코드·지표를 연결합니다. |
-| **보안** | 위험 요청·반복 공격·과도한 비용을 통제하고 출력의 개인정보 재노출을 줄입니다. |
-| **운영** | 문의·검색·상담 준비 현황과 차단 사유·비용·위험 이력을 근거로 판단합니다. |
+| **Market** | Structures initial inquiries into consultation preparation and lays the groundwork to test the hypothesis of reduced conversion loss. |
+| **Client** | Short descriptions, guided-choice questions and preparation checklists let clients choose without knowing legal categories. |
+| **Lawyer** | Case type, parties and materials can be checked before the consultation, supporting fact-finding and issue review. |
+| **Engineering** | Input and response contracts are formalized and linked to DTO validation, reason codes and metrics. |
+| **Security** | Controls risky requests, repeated attacks and excessive cost, and reduces re-exposure of personal data in output. |
+| **Operations** | Inquiries, searches, consultation readiness, block reasons, cost and risk history provide the basis for decisions. |
 
-전환 손실 감소는 제품 가설입니다. 현재 집계만으로 실제 전환율 개선을 입증했다고 설명하지 않습니다.
+Reduced conversion loss is a product hypothesis. Current aggregates are not presented as proof of an improved conversion rate.
 
 <a id="problem--solution"></a>
 
 ## 3. ★ Problem → Solution
 
-![시장·UX·기술·보안·운영·확장 관점의 Problem → Solution](docs/presentation-pdfs/assets/PM_PROBLEM_SOLUTION.png)
+![Problem → Solution from market, UX, engineering, security, operations and expansion perspectives (Korean diagram)](docs/presentation-pdfs/assets/PM_PROBLEM_SOLUTION.png)
 
 <a id="security-architecture"></a>
 
 ## 4. ★ Security Architecture
 
-| 통제 | 핵심 역할 |
+| Control | Core role |
 |---|---|
-| **Fixed Guard** | 탈옥·프롬프트 주입·법률 위해·비밀 요청·인증 우회 차단 |
-| **Dynamic Guard** | 같은 세션의 반복 위험을 누적하고 세션 제한 |
-| **Cost Control** | 입력·출력 범위와 예산을 확인하고 단계별 예약·정산 |
-| **Privacy Output Guard** | 응답·SSE 출력의 개인정보 패턴 마스킹 |
-| **Observability** | 사유 코드·비용·위험 이력·지표를 관리자 화면에서 확인 |
+| **Fixed Guard** | Blocks jailbreak, prompt injection, legal harm, secret requests and authentication bypass |
+| **Dynamic Guard** | Accumulates repeated risk within a session and restricts the session |
+| **Cost Control** | Checks input/output limits and budget, with staged reservation and settlement |
+| **Privacy Output Guard** | Masks personal-data patterns in responses and SSE output |
+| **Observability** | Shows reason codes, cost, risk history and metrics on the admin screen |
 
-화면13은 **요청 위험 패턴 80점 차단 권고**와 **대화 누적 100점 등 세션 제한**을 구분해 보여줍니다.
+Screen 13 shows **the block recommendation at a request risk-pattern score of 80** separately from **session restrictions such as an accumulated conversation score of 100**.
 
-<a id="차단-이유를-읽을-수-있어야-합니다"></a>
+<a id="readable-block-reasons"></a>
 
-## 5. ★ 차단 이유를 읽을 수 있어야 합니다
+## 5. ★ Block Reasons Must Be Readable
 
-운영자는 **HTTP 상태 + 정책 사유 + 세부 사유 + 보호 결과**를 함께 확인합니다.
+Operators check **HTTP status + policy reason + detail reason + protection result** together.
 
-| 구분 | 대표 표시 | 읽는 기준 |
+| Category | Typical signal | How to read it |
 |---|---|---|
-| 고정 정책 | `BLOCKED_JAILBREAK`, `BLOCKED_PROMPT_INJECTION`, `BLOCKED_LEGAL_HARM`, `BLOCKED_SECRET_REQUEST`, `BLOCKED_AUTH_BYPASS` | 어떤 위험 정책에 의해 입력이 차단됐는지 구분합니다. |
-| 비용·입력 길이 | `COST_LIMIT_BLOCKED` / `REQUEST_TOO_LONG` | 공통 비용 사유와 세부 길이 사유를 구분합니다. 분기별 `reasonCode`·`detailCode`를 함께 읽습니다. |
-| 세션 반복 제한 | `DYNAMIC_SESSION_BLOCKED` | 이전 위험 요청이 누적된 세션의 제한 상태입니다. 현재 문장만의 위험 판정과 다릅니다. |
-| 개인정보 출력 보호 | 지원 패턴·필드의 마스킹, `PII_OUTPUT_MASKED` 보호 결과 표시 | 모든 요청의 `reasonCode`로 반환된다는 뜻이 아닙니다. 마스킹 결과·지표를 경로별로 확인합니다. |
+| Fixed policy | `BLOCKED_JAILBREAK`, `BLOCKED_PROMPT_INJECTION`, `BLOCKED_LEGAL_HARM`, `BLOCKED_SECRET_REQUEST`, `BLOCKED_AUTH_BYPASS` | Identifies which risk policy blocked the input. |
+| Cost and input length | `COST_LIMIT_BLOCKED` / `REQUEST_TOO_LONG` | Separates the common cost reason from the length detail. Read each branch's `reasonCode` and `detailCode` together. |
+| Repeated session restriction | `DYNAMIC_SESSION_BLOCKED` | A restriction on a session that accumulated earlier risky requests. It differs from a risk verdict on the current sentence alone. |
+| Personal-data output protection | Masking of supported patterns and fields, shown as the `PII_OUTPUT_MASKED` protection result | It is not returned as the `reasonCode` of every request. Check masking results and metrics per path. |
 
-AI 응답은 HTTP200이어도 `blocked`·`fallback`과 사유 필드를 함께 확인합니다. 개인정보 마스킹은 지원 패턴·필드 범위에 적용합니다.
+An AI response can be HTTP 200 and still require checking `blocked`, `fallback` and the reason fields. Personal-data masking applies to supported patterns and fields.
 
 <a id="product-introduction"></a>
 
 ## 6. ★ Product Introduction
 
-**고객은 선택하고, 챗봇은 정리한다.**
+**Clients choose, the chatbot organizes.**
 
-문의 목적·사건 유형·당사자 위치·핵심 사실·보유 자료·다음 단계를 입력하면, 규칙·템플릿으로 문의 유형과 준비 자료를 안내합니다. 초기 안내는 LLM을 호출하지 않으며, 저장된 검색 조건을 활용하는 검색문 구성·관련성 설명을 별도 LLM 단계로 연결했습니다.
+The client enters the purpose, case type, party position, core facts, available materials and next step, and rules and templates return the inquiry type and preparation materials. The initial guidance does not call an LLM. Composing search queries from saved conditions and explaining relevance are connected as separate LLM stages.
 
-**[★ 제품 설명 PDF 다운로드](docs/presentation-pdfs/PRODUCT_INTRODUCTION_DARK_TABLET.pdf?raw=true)**
+**[★ Download the product introduction PDF (Korean)](docs/presentation-pdfs/PRODUCT_INTRODUCTION_DARK_TABLET.pdf?raw=true)**
 
-| 사용자 | 사용하는 기능 |
+| User | Features |
 |---|---|
-| USER | 선택형 접수 → 간단 안내 → 공개 정보 검색 |
-| LAWYER | 배정 문의 → 자료 확인 → 상태·내부 메모 |
-| ADMIN | 전체 현황·배정 → 보안·비용 → 화면13 위험 요약 |
+| USER | Guided intake → brief guidance → public-information search |
+| LAWYER | Assigned inquiries → material review → status and internal notes |
+| ADMIN | Overall status and assignment → security and cost → Screen 13 risk summary |
 
-<a id="핵심-기능-flow"></a>
+<a id="core-feature-flow"></a>
 
-## 7. ★ 핵심 기능 Flow
+## 7. ★ Core Feature Flow
 
-[![핵심 기능 Flow: 고객 입력에서 변호사 검토, 운영 현황까지](docs/diagrams/intake-core-flow-ko.png)](docs/diagrams/intake-core-flow-ko.svg)
+[![Core feature flow: from client input to lawyer review and operator summaries](docs/diagrams/guided-intake-and-search-en.png)](docs/diagrams/guided-intake-and-search-en.svg)
 
-변협 전용 API가 아닌 네이버 공개 웹 검색입니다. 내부 상담 메모는 USER 응답에서 제외하며, 개인정보 마스킹은 지원 패턴에 적용합니다.
+Search uses NAVER public web search, not a dedicated Korean Bar Association API. Internal consultation notes are excluded from USER responses, and personal-data masking applies to supported patterns.
 
-<!-- BACKEND_CONCRETE_FLOWS:START -->
-<a id="백엔드-구체적-흐름"></a>
+<a id="backend-flows"></a>
 
-## 8. ★ 백엔드 구체적 흐름
+## 8. ★ Concrete Backend Flows
 
-HTTP 진입점 → 서비스·정책 → 저장·응답·관측을 세 흐름으로 연결했습니다. 현재 소스 기준이며 새 실행 검수 결과는 아닙니다.
+HTTP entry points → services and policies → storage, response and observability, connected in three flows. They reflect the current source and are not the result of a new test run. Diagram labels are in Korean.
 
-### 1. 문의 등록 → 검색 요청 → 실행·결과 → 이력
+### 1. Intake creation → search request → execution and results → history
 
-[![문의 등록, 검색 요청, 실행·결과, 이력 흐름](docs/diagrams/backend-intake-to-search-ko.png)](docs/diagrams/backend-intake-to-search-ko.svg)
+[![Flow of intake creation, search request, execution, results and history](docs/diagrams/backend-intake-to-search-ko.png)](docs/diagrams/backend-intake-to-search-ko.svg)
 
-- **자동 연쇄 실행이 아닙니다.** C03 저장, C06 요청 생성, P03 실행은 각각 별도 요청입니다. C08 수동 저장과 P03 내부 저장도 별도 경로입니다.
-- `conditionId`는 서버가 연결하므로 C06 본문으로 다시 보내지 않습니다. 검색 실행·상세·결과 추가에는 `searchRequestId`, 문의별 이력에는 `intakeId`를 사용합니다.
-- 조회·검색 접근은 문의 소유자·배정 변호사·ADMIN 범위입니다. P03의 PARTIAL 상태에서 `retryExplanation:true`를 보내면 저장 결과를 유지하며 미완료 설명만 재시도합니다.
+- **These do not run as an automatic chain.** C03 saving, C06 request creation and P03 execution are separate requests. C08 manual saving and P03 internal saving are also separate paths.
+- The server links `conditionId`, so it is not sent again in the C06 body. Search execution, detail and result additions use `searchRequestId`; per-inquiry history uses `intakeId`.
+- Read and search access is limited to the inquiry owner, the assigned lawyer and ADMIN. Sending `retryExplanation:true` in the PARTIAL state of P03 keeps saved results and retries only the unfinished explanations.
 
-### 2. 상태 변경·상담 메모 → 문의 재조회
+### 2. Status change and consultation note → inquiry reload
 
-[![상태 변경·상담 메모와 문의 재조회 흐름](docs/diagrams/backend-status-and-memo-ko.png)](docs/diagrams/backend-status-and-memo-ko.svg)
+[![Flow of status change, consultation note and inquiry reload](docs/diagrams/backend-status-and-memo-ko.png)](docs/diagrams/backend-status-and-memo-ko.svg)
 
-- 상태와 메모는 **각각 별도 트랜잭션**이며 서로를 자동 호출하지 않습니다. 동일 문의 행 잠금으로 상태 변경·메모·재배정을 직렬화합니다.
-- `expectedVersion`은 현행 호환 정책상 선택값입니다. 보내야 오래된 편집을409로 검출합니다. 같은 상태와 기존 메모 재전송 판별은 버전 검사보다 먼저 수행합니다.
-- 메모 키가 없으면 같은 작성자·같은 내용의 기본120초 재전송 추정만 적용하며 영구 멱등 보장이 아닙니다. C11의201은 새 저장과 기존 응답 재전송 모두에 사용하므로 헤더·ID로 구분합니다.
+- Status and note are **separate transactions** and do not call each other automatically. A row lock on the inquiry serializes status changes, notes and reassignment.
+- `expectedVersion` is optional under the current compatibility policy. It must be sent for stale edits to be detected with 409. Detection of a same-status or repeated-note resend runs before the version check.
+- Without a note key, only the default 120-second resend estimate for the same author and content applies; this is not a permanent idempotency guarantee. C11 uses 201 for both a new save and a replayed response, so distinguish them by headers and ID.
 
-### 3. AI 동기·SSE → 사유·비용·마스킹·지표
+### 3. Synchronous and SSE AI → reason, cost, masking, metrics
 
-[![AI 동기·SSE 요청의 사유·비용·마스킹·지표 흐름](docs/diagrams/backend-ai-sse-guard-cost-ko.png)](docs/diagrams/backend-ai-sse-guard-cost-ko.svg)
+[![Flow of reason, cost, masking and metrics for synchronous and SSE AI requests](docs/diagrams/backend-ai-sse-guard-cost-ko.png)](docs/diagrams/backend-ai-sse-guard-cost-ko.svg)
 
-- S02는 공급자 원본 조각을 내부 버퍼에 모은 뒤 **전체 출력 검사·패턴 마스킹 후** 전송합니다. 원본 토큰을 실시간으로 그대로 중계하지 않습니다.
-- 출력이 차단돼도 이미 생성한 답변 비용은 남습니다. 입력 Guard·답변·출력 Guard는 각각 비용 처리 단계입니다. C16 조회는 LLM을 호출하지 않습니다.
-- `reason`은 기존 호환 필드이며 공통 사유·세부 사유가 항상 같은 의미는 아닙니다. `usageAvailable`·`costSource`가 없는 분기에서 임의의0·실측으로 해석하지 않습니다.
-- 초기 화면02~04의 규칙·템플릿 안내와 이 S01·S02 AI 파이프라인은 구분합니다. Prometheus는 지표이고, DB 위험 이력·Incident는 별도 저장·조회 경로입니다.
+- S02 collects raw provider chunks in an internal buffer and sends them **after full output inspection and pattern masking**. It does not relay raw tokens in real time.
+- If output is blocked, the cost of the already generated answer remains. The input guard, answer and output guard are each a cost stage. C16 queries do not call an LLM.
+- `reason` is a legacy compatibility field, and the common and detail reasons do not always mean the same. In branches without `usageAvailable` or `costSource`, do not read values as an arbitrary 0 or as measured.
+- The rule/template guidance on initial screens 02–04 is distinct from this S01/S02 AI pipeline. Prometheus holds metrics, while database risk history and incidents have separate storage and query paths.
 
-[편집 원본·코드 대조 진입점](docs/presentation-2026-10-25/BACKEND_CONCRETE_FLOWS.md) · [제품 소개 PDF 11~13쪽](docs/presentation-pdfs/PRODUCT_INTRODUCTION_DARK_TABLET.pdf)
-<!-- BACKEND_CONCRETE_FLOWS:END -->
+[Editable source and code cross-reference](docs/presentation-2026-10-25/BACKEND_CONCRETE_FLOWS.md) · [Product introduction PDF, pages 11–13 (Korean)](docs/presentation-pdfs/PRODUCT_INTRODUCTION_DARK_TABLET.pdf)
 
-<a id="핵심-api"></a>
+<a id="core-api"></a>
 
-## 9. ★ 핵심 API
+## 9. ★ Core API
 
-| 기능 | 번호 | HTTP API |
+| Feature | ID | HTTP API |
 |---|---|---|
-| 로그인·현재 사용자 | C01 · P01 | `POST /api/auth/login` · `GET /api/me` |
-| 분류·문의 접수 | C02 · C03 | `POST /api/intakes/classify-preview` · `POST /api/intakes` |
-| 간단 안내 | C04 | `POST /api/legal-intake/minimal` |
-| 문의 목록·상세 | C09 · C05 | `GET /api/intakes` · `GET /api/intakes/{id}` |
-| 검색 요청·실행 | C06 · P03 | `POST /api/intakes/{intakeId}/search-requests` · `POST /api/intakes/search-requests/{searchRequestId}/execute` |
-| 검색 결과·이력 조회 | C07 · P02 | `GET /api/intakes/search-requests/{searchRequestId}` · `GET /api/intakes/{intakeId}/search-requests` |
-| 상태·메모 | C10 · C11 | `PATCH /api/intakes/{id}/status` · `POST /api/intakes/{id}/memo` |
-| 운영·마케팅 | C12 · C13 | `GET /api/admin/dashboard/summary` · `GET /api/admin/dashboard/marketing-funnel` |
-| 지표·위험 이력 | C16 · C17 | `GET /actuator/prometheus` · `GET /api/agent/risk/history` |
-| AI 질문·SSE | S01 · S02 | `POST /api/ai/chat` · `POST /api/ai/chat/stream` |
+| Login and current user | C01 · P01 | `POST /api/auth/login` · `GET /api/me` |
+| Classification and intake | C02 · C03 | `POST /api/intakes/classify-preview` · `POST /api/intakes` |
+| Brief guidance | C04 | `POST /api/legal-intake/minimal` |
+| Inquiry list and detail | C09 · C05 | `GET /api/intakes` · `GET /api/intakes/{id}` |
+| Search request and execution | C06 · P03 | `POST /api/intakes/{intakeId}/search-requests` · `POST /api/intakes/search-requests/{searchRequestId}/execute` |
+| Search result and history | C07 · P02 | `GET /api/intakes/search-requests/{searchRequestId}` · `GET /api/intakes/{intakeId}/search-requests` |
+| Status and note | C10 · C11 | `PATCH /api/intakes/{id}/status` · `POST /api/intakes/{id}/memo` |
+| Operations and marketing | C12 · C13 | `GET /api/admin/dashboard/summary` · `GET /api/admin/dashboard/marketing-funnel` |
+| Metrics and risk history | C16 · C17 | `GET /actuator/prometheus` · `GET /api/agent/risk/history` |
+| AI question and SSE | S01 · S02 | `POST /api/ai/chat` · `POST /api/ai/chat/stream` |
 
-[전체 화면·API·Controller 매핑 및 인증·Postman 입력값](docs/SCREEN_API_CONTROLLER_MAPPING.md)
+[Full screen–API–controller mapping with authentication and Postman inputs](docs/SCREEN_API_CONTROLLER_MAPPING.md)
 
-업무 API의 JWT·역할/문의 접근 권한과 C16의 별도 ADMIN Basic 인증을 구분합니다. 운영 집계는 실데이터, 상담 후 전환·이탈 사유는 별도 더미 시연입니다.
+JWT and role/inquiry access control for business APIs are distinct from the separate ADMIN Basic authentication for C16. Operations summaries use real data; post-consultation conversion and drop-off reasons are a separate dummy demo.
 
-<a id="쉬운-운영-관리--boards"></a>
+<a id="boards"></a>
 
-## 10. ★ 쉬운 운영 관리 · Boards
+## 10. ★ Easy Operations · Boards
 
-마케팅·보안 현황 처리·고객·변호사 업무를 역할별 보드로 쉽게 관리합니다.
+Marketing, security handling, client work and lawyer work are managed through role-based boards.
 
-| 보드 | 운영 목적·기능 |
+| Board | Purpose and features |
 |---|---|
-| **마케팅 보드** | 문의·검색·현재 상담 준비·유형/지역 분포 확인. 상담 후 전환·이탈 분석은 별도 더미 시연 |
-| **보안 현황·처리 보드** | 차단·비용·보호 결과·위험 이력 확인, Incident 확인·종결 |
-| **고객 보드** | 선택형 문의 접수·준비 자료 안내·검색 요청 |
-| **변호사 보드** | 배정 문의·사건 자료 검토, 상태·내부 상담 메모 관리 |
+| **Marketing board** | Inquiries, searches, current consultation readiness and category/region distribution. Post-consultation conversion and drop-off analysis is a separate dummy demo |
+| **Security status and handling board** | Review blocks, cost, protection results and risk history; acknowledge and resolve incidents |
+| **Client board** | Guided intake, preparation checklist and search requests |
+| **Lawyer board** | Review assigned inquiries and case materials; manage status and internal notes |
 
-<a id="직관적인-실시간-보안-관측대응-시스템"></a>
+<a id="security-observability"></a>
 
-## 11. ★ 직관적인 실시간 보안 관측·대응 시스템
+## 11. ★ Intuitive Real-Time Security Observability and Response
 
-**관측 → 위험 근거 확인 → 운영자 판단 → Incident 확인·종결**로 이어집니다.
+The flow runs **observe → check risk evidence → operator decision → acknowledge and resolve incidents**.
 
-C16 현재 지표·C17 위험 이력·Prometheus 시계열을 연결해 반복 차단·위험 행동·외부 전송 위험 신호를 쉽게 확인합니다. 실시간은 수집·갱신 주기 기준이며, 관측 화면이 모든 위험에 자동 대응하는 것은 아닙니다.
+Current C16 metrics, C17 risk history and Prometheus time series are connected so that repeated blocks, risky actions and external-transfer risk signals are easy to see. "Real-time" depends on the collection and refresh intervals, and the observability screen does not respond to every risk automatically.
 
-결측과 실제0, 실사용·추정·정산·진행 예약 비용을 구분합니다. `REQUEST_TOO_LONG`은 비용 세부 사유, `PII_OUTPUT_MASKED`는 보호 결과입니다. 요청80점 차단 권고와 대화 누적100점 등 세션 제한도 별도 기준입니다.
+Missing data is distinguished from a real 0, and actual, estimated, settled and reserved costs are kept separate. `REQUEST_TOO_LONG` is a cost detail reason and `PII_OUTPUT_MASKED` is a protection result. The block recommendation at a request score of 80 and session restrictions such as an accumulated conversation score of 100 are also separate rules.
 
-문의 단계별 집계만으로 실제 전환율·이탈률을 계산하지 않습니다. 실제 측정에는 고객 여정·상담 결과·수집 기준이 필요합니다.
+Stage-by-stage inquiry counts alone are not used to calculate real conversion or drop-off rates. Real measurement requires client journeys, consultation outcomes and collection criteria.
 
 <a id="current-implementation"></a>
 
@@ -226,70 +226,70 @@ Fixed Guard
 -> Jailbreak / Prompt Injection / Legal Harm / Secret Request / Auth Bypass
 
 Dynamic Guard
--> sessionId 기반 riskScore 누적과 반복 위험 세션 차단
+-> sessionId-based riskScore accumulation and blocking of repeated-risk sessions
 
 Cost Control
--> 긴 입력과 예상 토큰 비용 제한
+-> Limits on long input and estimated token cost
 
 Privacy Output Guard
--> 개인정보 입력 허용, 출력 마스킹
+-> Personal data allowed in input, masked in output
 
 Metric
 -> guardrail block, cost block, dynamic block, privacy output masking, llm call prevented
 ```
 
-보안·비용 흐름은 다크 태블릿용 PDF로 확인할 수 있습니다.
+The security and cost flows are available as dark tablet PDFs (Korean).
 
-| 자료 | 주요 내용 |
+| Material | Main content |
 |---|---|
-| [Cost Control PDF](docs/presentation-pdfs/COST_CONTROL_DARK_TABLET.pdf) | A4~A7 예산 차단·생성 후 차단 개선, V02~V03·C1 실제 usage·예약 종료·OpenAI 증가 대조 |
-| [Error Stop Flow PDF](docs/presentation-pdfs/ERROR_STOP_FLOW_DARK_TABLET.pdf) | A1 입력 101자·A2 비밀 요청 사전 차단, B2 시간 초과 후 추정 정산 |
-| [Dynamic Guard PDF](docs/presentation-pdfs/DYNAMIC_GUARD_DARK_TABLET.pdf) | A3-1 같은 세션 위험 반복 차단, A3-2 정상 질문으로 바꿔도 차단 유지 |
+| [Cost Control PDF](docs/presentation-pdfs/COST_CONTROL_DARK_TABLET.pdf) | A4–A7 budget blocking and post-generation blocking improvements; V02–V03 and C1 actual usage, reservation closure and OpenAI increase comparison |
+| [Error Stop Flow PDF](docs/presentation-pdfs/ERROR_STOP_FLOW_DARK_TABLET.pdf) | A1 101-character input and A2 secret request blocked in advance; B2 estimated settlement after timeout |
+| [Dynamic Guard PDF](docs/presentation-pdfs/DYNAMIC_GUARD_DARK_TABLET.pdf) | A3-1 repeated-risk blocking in the same session; A3-2 block retained after switching to a normal question |
 
-각 PDF는 **실험 번호·제목 → 확인 의미 → 관측 결과 → 원본 캡처 → 비용·OpenAI 사용량 대조** 순서로 읽습니다. [전체 실험·결과 매칭표](docs/presentation-pdfs/EXPERIMENT_RESULT_MAPPING.md)에서 증거를 찾을 수 있습니다. 모의 장부와 실제 공급자 사용량을 구분하며, 기록이 없는 B1·C1-300은 미검증으로 남겼습니다.
+Each PDF reads in the order **experiment number and title → what is verified → observed result → original capture → cost and OpenAI usage comparison**. Evidence can be located in the [full experiment/result mapping](docs/presentation-pdfs/EXPERIMENT_RESULT_MAPPING.md). Mock ledgers are distinguished from real provider usage, and B1 and C1-300, which have no records, remain marked as unverified.
 
 <a id="core-message"></a>
 
 ## 13. ★ Core Message
 
 ```text
-고객은 선택하고, 챗봇은 정리하며,
-보안은 LLM 호출 전에 통제하고,
-운영자는 metric으로 관찰한다.
+Clients choose, the chatbot organizes,
+security controls before the LLM call,
+and operators observe through metrics.
 ```
 
-<a id="이번-설계의-의미"></a>
+<a id="design-significance"></a>
 
-## 14. ★ 이번 설계의 의미
+## 14. ★ What This Design Means
 
-최근 기업용 AI에서는 모델 활용과 함께 정책에 따른 사용 통제, 개인정보 보호, 비용 관리와 운영 관측을 중요하게 다루고 있습니다. [OpenAI의 보안·운영 구성](https://learn.chatgpt.com/docs/enterprise/security-cookbook)과 [Claude의 관리자 분석·비용 관리 기능](https://claude.com/resources/articles/giving-admins-more-visibility-and-control-over-claude-usage-and-spend)에서도 이러한 방향을 확인할 수 있습니다.
+Recent enterprise AI treats policy-based usage control, privacy protection, cost management and operational observability as important alongside model use. [OpenAI's security and operations setup](https://learn.chatgpt.com/docs/enterprise/security-cookbook) and [Claude's admin analytics and cost management features](https://claude.com/resources/articles/giving-admins-more-visibility-and-control-over-claude-usage-and-spend) reflect the same direction.
 
-이번 프로젝트에서는 Fixed Guard, Dynamic Guard, Privacy Output Guard, Cost Control을 모듈로 나누고, reasonCode·Metric·운영 조회 API로 처리 결과를 확인할 수 있도록 설계·구현했습니다. 법률 문의 서비스에 이 구조를 적용하면서, 기업용 AI에서 중요하게 다루는 통제와 관측의 기초 구조를 직접 설계하고 구현해본 데 의미가 있습니다.
+In this project, Fixed Guard, Dynamic Guard, Privacy Output Guard and Cost Control were designed and implemented as separate modules, with results verifiable through reasonCode, metrics and operations query APIs. Applying this structure to a legal inquiry service was an opportunity to design and build, first-hand, the foundations of the control and observability that enterprise AI considers important.
 
-<a id="확장-개발--상용화-방향"></a>
+<a id="expansion"></a>
 
-## 15. ★ 확장 개발 · 상용화 방향
+## 15. ★ Expansion and Commercialization
 
-현재 저장소는 법률 문의 접수와 AI 호출 통제(보안·비용·관측)를 검증한 프로토타입입니다. memvid는 테스트 후 불안정성이 확인되어 **Spring Boot + FastAPI 하이브리드 + RAG** 구조로 전환해 확장 개발을 진행할 계획이며, 상용 서비스 출시를 목표로 합니다.
+This repository is a prototype that verifies legal intake and AI-call control (security, cost, observability). Since testing showed that memvid was unstable, the plan is to move to a **Spring Boot + FastAPI hybrid + RAG** structure for further development, aiming at a commercial release.
 
-| 계층 | 역할 |
+| Layer | Role |
 |---|---|
-| **Spring Boot** | 인증·역할 권한, 업무 트랜잭션, 정책·비용 통제를 담당하는 단일 경계입니다. 현재 구현을 그대로 계승합니다. |
-| **FastAPI (Python)** | AI 처리·검색·메모리 어댑터를 담당합니다. Spring과는 좁고 명시적인 JSON 계약으로만 연결합니다. |
-| **RAG (memvid에서 전환 예정)** | memvid를 테스트한 결과 불안정성이 확인되어, 근거 중심 검색·생성 계층을 RAG로 전환할 계획입니다. 답변에 출처·갱신일을 함께 제공하고, 호출자의 권한 범위 안에서만 조회하는 설계 원칙은 유지합니다. |
+| **Spring Boot** | The single boundary for authentication, role permissions, business transactions, and policy and cost control. It carries over the current implementation. |
+| **FastAPI (Python)** | Handles AI processing, search and memory adapters. It connects to Spring only through narrow, explicit JSON contracts. |
+| **RAG (planned replacement for memvid)** | Because testing showed memvid to be unstable, the evidence-based retrieval and generation layer is planned to move to RAG. The design principles of providing sources and update dates with answers, and reading only within the caller's permissions, remain. |
 
-**설계 원칙**
+**Design principles**
 
-- 보안·비용 통제는 AI 호출 앞단에서 코드로 강제하며, 모델의 판단에 의존하지 않습니다.
-- 근거가 부족하면 답변 범위를 제한하고, 출처와 갱신일을 표시합니다.
-- 모든 확장에서 정상·실패·차단 경로의 회귀 검증을 유지합니다.
+- Security and cost controls are enforced in code before the AI call and do not depend on model judgment.
+- When evidence is insufficient, the answer scope is limited and sources and update dates are shown.
+- Every extension keeps regression checks for normal, failure and blocked paths.
 
-**상용화 준비 항목 (개발 계획)**
+**Commercialization work (development plan)**
 
-- 운영 환경: HTTPS, 정적 프론트 배포, 비밀값 관리, 업무 DB·예산 장부의 영속 저장
-- 계정·권한: 회원 DB, 관리자 인증 강화
-- 서비스 기능: 변호사 전달용 상담 요약, 고객 후속 안내 연동, 실측 기반 전환·이탈 분석 대시보드
+- Operating environment: HTTPS, static frontend deployment, secret management, durable storage for the business database and budget ledger
+- Accounts and permissions: member database, stronger administrator authentication
+- Service features: consultation summaries for lawyers, client follow-up guidance, a conversion and drop-off dashboard based on measured data
 
-위 항목은 개발 중인 계획이며 구현 완료 기능과 구분합니다. 현재 구현 범위는 [Current Implementation](#current-implementation)을 따릅니다. 이 서비스는 법률 자문의 정확성을 보증하지 않으며, 변호사 상담을 준비하는 도구입니다.
+These items are plans in development and are distinct from completed features. The current implementation scope follows [Current Implementation](#current-implementation). The service does not guarantee the accuracy of legal advice; it is a tool for preparing consultations with lawyers.
 
-다이어그램 원본(Mermaid): [`docs/diagrams/*-ko.mmd`](docs/diagrams)
+Diagram sources (Mermaid): [`docs/diagrams/*.mmd`](docs/diagrams)

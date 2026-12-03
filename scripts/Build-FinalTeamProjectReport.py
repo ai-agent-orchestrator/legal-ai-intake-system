@@ -494,7 +494,7 @@ for n in range(len(PdfReader(retro).pages)):
     parts.append(dict(file=str(retro),page=n,section="15",title=[
         "오늘의 회고", "오늘 겪은 오류11건", "시연 전날 준비", "기동 순서1", "기동 순서2",
         "외부 PC 접속", "시연 직전 스모크 테스트", "종료·정리", "운영 배포 보완"][n],kind="retrospective"))
-readme=(ROOT/"README.md").read_text(encoding="utf-8")
+readme=(ROOT/"README.ko.md").read_text(encoding="utf-8")
 future_body=readme.split("### 8. 앞으로의 확장 계획",1)[1]
 future_rows=[]
 for line in future_body.splitlines():
