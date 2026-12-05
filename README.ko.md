@@ -1,6 +1,25 @@
+<p align="center">
+  <a href="assets/design-mockups/contract-handshake.jpg"><img src="assets/design-mockups/contract-handshake.jpg" alt="Legal Intake System · 기존 계약·악수 디자인 시안" width="960"></a>
+</p>
+
 # Security-Aware Legal AI Intake System
 
 [English](README.md) | **한국어**
+
+## 기존 디자인 시안
+
+아래 네 이미지는 기존 서비스·화면 디자인 시안입니다. 실제 구현 화면의 스크린샷과 구분합니다.
+
+<table>
+  <tr>
+    <td align="center"><a href="assets/design-mockups/consultation-overview.png"><img src="assets/design-mockups/consultation-overview.png" alt="상담 서비스 시안" height="220"></a><br>상담 서비스 시안</td>
+    <td align="center"><a href="assets/design-mockups/mobile-login-concept.png"><img src="assets/design-mockups/mobile-login-concept.png" alt="모바일 로그인 시안" height="220"></a><br>모바일 로그인 시안</td>
+  </tr>
+  <tr>
+    <td align="center"><a href="assets/design-mockups/consultation-readiness.png"><img src="assets/design-mockups/consultation-readiness.png" alt="상담 준비 시안" height="220"></a><br>상담 준비 시안</td>
+    <td align="center"><a href="assets/design-mockups/contract-handshake.jpg"><img src="assets/design-mockups/contract-handshake.jpg" alt="계약·악수 콘셉트" height="220"></a><br>계약·악수 콘셉트</td>
+  </tr>
+</table>
 
 <!-- PROJECT_EVOLUTION:START -->
 ## 적용 개발 원칙과 프로젝트 발전 순서

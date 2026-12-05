@@ -1,6 +1,25 @@
+<p align="center">
+  <a href="assets/design-mockups/contract-handshake.jpg"><img src="assets/design-mockups/contract-handshake.jpg" alt="Legal Intake System · original contract and handshake design concept" width="960"></a>
+</p>
+
 # Security-Aware Legal AI Intake System
 
 **English** | [한국어](README.ko.md)
+
+## Original Design Mockups
+
+These four images are the original service and UI design concepts, rather than screenshots of the implemented application.
+
+<table>
+  <tr>
+    <td align="center"><a href="assets/design-mockups/consultation-overview.png"><img src="assets/design-mockups/consultation-overview.png" alt="Consultation concept" height="220"></a><br>Consultation concept</td>
+    <td align="center"><a href="assets/design-mockups/mobile-login-concept.png"><img src="assets/design-mockups/mobile-login-concept.png" alt="Mobile login concept" height="220"></a><br>Mobile login concept</td>
+  </tr>
+  <tr>
+    <td align="center"><a href="assets/design-mockups/consultation-readiness.png"><img src="assets/design-mockups/consultation-readiness.png" alt="Consultation preparation concept" height="220"></a><br>Consultation preparation concept</td>
+    <td align="center"><a href="assets/design-mockups/contract-handshake.jpg"><img src="assets/design-mockups/contract-handshake.jpg" alt="Contract and handshake concept" height="220"></a><br>Contract and handshake concept</td>
+  </tr>
+</table>
 
 <!-- PROJECT_EVOLUTION:START -->
 ## Development Principles and Project Evolution
