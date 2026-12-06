@@ -1,45 +1,13 @@
+<!-- LEGAL_DESIGN_CONCEPT:START -->
 <p align="center">
-  <a href="assets/design-mockups/contract-handshake.jpg"><img src="assets/design-mockups/contract-handshake.jpg" alt="Legal Intake System · original contract and handshake design concept" width="960"></a>
+  <a href="assets/design-mockups/legal-intake-system-concept.png"><img src="assets/design-mockups/legal-intake-system-concept.png" alt="Legal Intake System — service design concept" width="960"></a>
 </p>
+
+<!-- LEGAL_DESIGN_CONCEPT:END -->
 
 # Security-Aware Legal AI Intake System
 
-<!-- BACKEND_SERIES:START -->
-## Spring Boot Development Series
-
-Related public projects from Java/JDBC foundations through Spring Boot APIs, observability, and applied AI backends, including the Python companion and async-refactor design. **The bold row is this repository.** Every project link opens `main`.
-
-| Focus | Project | What it covers |
-| --- | --- | --- |
-| Java 21 foundation | [Cafe Order: JDBC/MySQL and Virtual Threads](https://github.com/ai-agent-orchestrator/java21-cafe-order-virtual-thread/tree/main) | Order persistence, JDBC CRUD, foreign keys, and virtual-thread execution traces. |
-| JSON request/response | [Spring Boot JSON RequestBody Practice](https://github.com/ai-agent-orchestrator/spring-boot-json-requestbody-practice/tree/main) | JSON-to-record DTO mapping, validation, controller/service separation, and virtual-thread request handling. |
-| Error contracts | [Spring Boot API Error Contract Practice](https://github.com/ai-agent-orchestrator/spring-boot-api-error-contract-practice/tree/main) | Predictable JSON errors for validation, business rules, and external API failures, with error codes and trace IDs. |
-| Monitoring foundations | [Spring Boot REST API Monitoring Practice](https://github.com/ai-agent-orchestrator/spring-boot-rest-api-monitoring-practice/tree/main) | Actuator and Micrometer metrics, Prometheus collection, and the Grafana/alerting workflow. |
-| JPA N+1 experiment | [Spring Boot JPA N+1 Observability Practice](https://github.com/ai-agent-orchestrator/spring-boot-api-observability-practice/tree/main) | Compare lazy loading with fetch join through Postman, SQL logs, and Prometheus SQL-count metrics. |
-| Integrated security observability | [AI Agent Security Observability Lab](https://github.com/ai-agent-orchestrator/ai-agent-security-observability-lab/tree/main) | Develop the N+1 cost-signal baseline into agent behavior metrics, combined risk patterns, and a guardrail-ready policy checker. |
-| Spring Boot + React integration | [Legal Procedure Viewer Assignment](https://github.com/ai-agent-orchestrator/legal-procedure-viewer-assignment/tree/main) | Legal reference APIs, a React viewer, JWT access rules, and Postman contracts. |
-| **Applied AI backend · current project** | **[Legal AI Intake System](https://github.com/ai-agent-orchestrator/legal-ai-intake-system/tree/main)** | Legal intake workflows with layered security, staged cost accounting, failure handling, and an operator dashboard. |
-| Python companion | [Legal Intake FastAPI Lab](https://github.com/ai-agent-orchestrator/legal-intake-fastapi-lab/tree/main) | FastAPI intake, security actions, and legal marketing workflows alongside the Spring-based projects. |
-| Async refactor design | [Spring Boot Virtual Threads + FastAPI asyncio](https://github.com/ai-agent-orchestrator/spring-fastapi-async-refactor/tree/main) | Design, study notes, and phase specifications for virtual threads, asyncio, timeouts, and concurrency limits. Implementation is separate from this design repository. |
-
-<!-- BACKEND_SERIES:END -->
-
 **English** | [한국어](README.ko.md)
-
-## Original Design Mockups
-
-These four images are the original service and UI design concepts, rather than screenshots of the implemented application.
-
-<table>
-  <tr>
-    <td align="center"><a href="assets/design-mockups/consultation-overview.png"><img src="assets/design-mockups/consultation-overview.png" alt="Consultation concept" height="220"></a><br>Consultation concept</td>
-    <td align="center"><a href="assets/design-mockups/mobile-login-concept.png"><img src="assets/design-mockups/mobile-login-concept.png" alt="Mobile login concept" height="220"></a><br>Mobile login concept</td>
-  </tr>
-  <tr>
-    <td align="center"><a href="assets/design-mockups/consultation-readiness.png"><img src="assets/design-mockups/consultation-readiness.png" alt="Consultation preparation concept" height="220"></a><br>Consultation preparation concept</td>
-    <td align="center"><a href="assets/design-mockups/contract-handshake.jpg"><img src="assets/design-mockups/contract-handshake.jpg" alt="Contract and handshake concept" height="220"></a><br>Contract and handshake concept</td>
-  </tr>
-</table>
 
 <!-- PROJECT_EVOLUTION:START -->
 ## Development Principles and Project Evolution
