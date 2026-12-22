@@ -35,7 +35,7 @@
 - [x] 외부 검색/LLM/Guard 호출0회. 테스트 서버는 공급자 주소를 폐쇄된 루프백으로 지정하고 검색 비활성·빈 키로 실행했다.
 - [x] 테스트 서버만 종료. 기존 앱 서버의 포트·데이터는 변경하지 않았다.
 
-실행 파일: [API 통합 검사](../backend/guardrail-ready-policy-checker/src/test/java/com/ohgiraffers/handlermethod/api/FourHardeningIntegrationTest.java), [실제 HTTP 검수 도구](../scripts/Verify-FourHardening.mjs). 가상 자료·직접 HTTP 근거는 로컬 `output/hardening-four/live-api-verification.json`과 `verification.json`에 보관한다(Git 제외).
+실행 파일: [API 통합 검사](../backend/guardrail-ready-policy-checker/src/test/java/ai/penguincoach/handlermethod/api/FourHardeningIntegrationTest.java), [실제 HTTP 검수 도구](../scripts/Verify-FourHardening.mjs). 가상 자료·직접 HTTP 근거는 로컬 `output/hardening-four/live-api-verification.json`과 `verification.json`에 보관한다(Git 제외).
 
 HTTP 검수 도구는 명시한 폐기 가능한 로컬 서버에서만 실행한다. `HARDENING_API_BASE=http://127.0.0.1:18094`를 지정하고 `node scripts/Verify-FourHardening.mjs`를 실행한다. 과거 `intake-0508-audit.mjs`는 공개 정책·검증 결함을 재현한 당시 증거용 코드이며 현행 계약의 합격 기준으로 사용하지 않는다.
 

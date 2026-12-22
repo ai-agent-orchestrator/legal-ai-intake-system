@@ -118,4 +118,4 @@ CORS preflight 성공과 실제 요청 인증을 구분하며 Postman 성공만�
 
 이 확대도는 보안 판단과 유료 호출 전후의 연결을 설명한다. 단계별 단가·계산식·보고/추정 장부와 관련 보조 API는 [Cost Control 도표](03_COST_CONTROL_FLOW.md)에서 확인한다. 출력 차단·기술 오류·중단이 앞 단계에서 사용한 비용을 취소하지는 않는다.
 
-근거: [API 기능서 flow·기능mapping표](C:/myLectureWs/legal-ai-intake-security-server/docs/BACKEND_DRAFT_STATUS_AND_API_SPEC.md), [SecurityConfig](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/config/SecurityConfig.java), [02-B 보안 확대도](C:/myLectureWs/legal-ai-intake-security-server/docs/diagrams/02B_SECURITY_FLOW.md).
+근거: [API 기능서 flow·기능mapping표](C:/myLectureWs/legal-ai-intake-security-server/docs/BACKEND_DRAFT_STATUS_AND_API_SPEC.md), [SecurityConfig](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/config/SecurityConfig.java), [02-B 보안 확대도](C:/myLectureWs/legal-ai-intake-security-server/docs/diagrams/02B_SECURITY_FLOW.md).

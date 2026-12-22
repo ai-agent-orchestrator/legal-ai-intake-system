@@ -43,7 +43,7 @@ AiController
 
 **왜 이렇게 나누거나 묶었나:** S01과 S02는 같은 AI 질문·답변 업무다. JSON 한 번 반환과 SSE 연결·이벤트·중단 관리가 달라 담당 Service가 나뉜다. 입력·비용·출력·Privacy 규칙은 공통 Service를 재사용한다. 현재 SSE는 전체 답변 검사·마스킹 후 안전한 내용을 나누어 보낸다.
 
-코드: [AiController.chat()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/AiController.java:28), [AiController.chatStream()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/AiController.java:33).
+코드: [AiController.chat()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/AiController.java:28), [AiController.chatStream()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/AiController.java:33).
 
 ### CONT-02. LegalIntakeClassificationController - 다른 Controller가 문의 Service 공유
 
@@ -54,7 +54,7 @@ LegalIntakeClassificationController
 
 **왜 이렇게 나누거나 묶었나:** C02는 문의 저장 전에 사건 분류만 계산한다. C03 등록과 같은 LegalIntakeRecordService의 사건 유형·분쟁 분야 규칙을 재사용한다. 분류 요청만으로 문의가 저장되거나 LLM이 호출되지는 않는다.
 
-코드: [LegalIntakeClassificationController.preview()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalIntakeClassificationController.java:22).
+코드: [LegalIntakeClassificationController.preview()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalIntakeClassificationController.java:22).
 
 ### CONT-03. LegalIntakeRecordController - 문의 업무를 한 Service에 묶음
 
@@ -70,7 +70,7 @@ LegalIntakeRecordController
 
 **왜 이렇게 나누거나 묶었나:** C03·C05·C09는 등록·상세·목록이고 C06~C08은 문의를 바탕으로 한 검색 기록이다. 같은 문의·검색 조건·결과 조합을 다루므로 한 업무 Service에서 조회·저장·응답 구성 규칙을 공유한다. C06은 실제 외부 검색 실행이 아니라 PREVIEW_READY 기록 생성이다.
 
-코드: [LegalIntakeRecordController.create()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalIntakeRecordController.java:34), [LegalIntakeRecordController.findById()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalIntakeRecordController.java:44), [LegalIntakeRecordController.createSearchRequest()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalIntakeRecordController.java:50), [LegalIntakeRecordController.findSearchRequest()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalIntakeRecordController.java:56), [LegalIntakeRecordController.addSearchResult()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalIntakeRecordController.java:62), [LegalIntakeRecordController.findRecent()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalIntakeRecordController.java:39).
+코드: [LegalIntakeRecordController.create()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalIntakeRecordController.java:34), [LegalIntakeRecordController.findById()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalIntakeRecordController.java:44), [LegalIntakeRecordController.createSearchRequest()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalIntakeRecordController.java:50), [LegalIntakeRecordController.findSearchRequest()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalIntakeRecordController.java:56), [LegalIntakeRecordController.addSearchResult()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalIntakeRecordController.java:62), [LegalIntakeRecordController.findRecent()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalIntakeRecordController.java:39).
 
 ### CONT-04. LegalIntakeStatusController - 상태 진입점을 나누고 문의 Service 공유
 
@@ -81,7 +81,7 @@ LegalIntakeStatusController
 
 **왜 이렇게 나누거나 묶었나:** C10은 상태 변경 전용 URL·DTO를 갖고, 대상 문의 조회와 변경 조율은 문의 Service를 재사용한다. 전이 가능 여부는 LegalIntake.changeStatus → IntakeStatus.canChangeTo에서 판단한다.
 
-코드: [LegalIntakeStatusController.update()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalIntakeStatusController.java:23).
+코드: [LegalIntakeStatusController.update()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalIntakeStatusController.java:23).
 
 ### CONT-05. ConsultationMemoController - 메모 진입점을 나누고 문의 Service 공유
 
@@ -92,7 +92,7 @@ ConsultationMemoController
 
 **왜 이렇게 나누거나 묶었나:** C11의 HTTP 입력·201 응답은 전용 Controller가 맡는다. 문의 존재 확인·메모 저장·응답 마스킹은 문의 Service에 모여 있다. 상태 변경과 메모 등록은 서로를 자동 호출하지 않는다.
 
-코드: [ConsultationMemoController.create()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/ConsultationMemoController.java:26).
+코드: [ConsultationMemoController.create()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/ConsultationMemoController.java:26).
 
 ### CONT-06. IntakeSearchHistoryController - 한 요청에서 두 Service를 순차 조합
 
@@ -103,7 +103,7 @@ IntakeSearchHistoryController
 
 **왜 이렇게 나누거나 묶었나:** P02는 Controller가 먼저 IntakeAccessService.requireAccess를 호출하고, 통과하면 LegalIntakeRecordService.findSearchRequests를 호출한다. 이는 둘 중 하나를 고르는 분기가 아니라 접근 확인 → 조회의 순서다. 접근 Service가 조회 Service를 호출하는 구조도 아니다.
 
-코드: [IntakeSearchHistoryController.history()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/IntakeSearchHistoryController.java:24).
+코드: [IntakeSearchHistoryController.history()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/IntakeSearchHistoryController.java:24).
 
 ### CONT-07. MinimalLegalIntakeController - 같은 문의 계열이지만 독립된 계산 Service
 
@@ -114,7 +114,7 @@ MinimalLegalIntakeController
 
 **왜 이렇게 나누거나 묶었나:** C04는 저장 없는 간단 안내 DTO를 만드는 별도 MinimalLegalIntakeService를 사용한다. C02와 비슷한 분류 개념이 있지만 현재 분류 구현을 서로 호출하지 않는다. 두 Service가 실제로 공유하는 업무 모듈은 PrivacyOutputGuardService다. 이름에 Intake가 있다고 모든 기능이 하나의 Service에 모인 것은 아니다.
 
-코드: [MinimalLegalIntakeController.analyze()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/legal/MinimalLegalIntakeController.java:20).
+코드: [MinimalLegalIntakeController.analyze()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/legal/MinimalLegalIntakeController.java:20).
 
 ### CONT-08. LegalProcedureController - 같은 Reference를 여러 조회 단위로 나눔
 
@@ -130,7 +130,7 @@ LegalProcedureController
 
 **왜 이렇게 나누거나 묶었나:** R01~R06은 절차·단계·양식·체크리스트를 화면이 필요한 크기로 읽는 기능이다. Service 하나에서 Reference 읽기 규칙을 유지한다. R02는 기본 절차·단계·양식을 조합하고 R03~R05는 일부를 따로 조회한다. R06은 고정값이므로 Repository를 거치지 않는다.
 
-코드: [LegalProcedureController.procedures()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalProcedureController.java:40), [LegalProcedureController.procedureDetail()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalProcedureController.java:58), [LegalProcedureController.procedureSteps()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalProcedureController.java:74), [LegalProcedureController.forms()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalProcedureController.java:86), [LegalProcedureController.form()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalProcedureController.java:100), [LegalProcedureController.supplementaryInvestigationChecklist()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalProcedureController.java:111).
+코드: [LegalProcedureController.procedures()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalProcedureController.java:40), [LegalProcedureController.procedureDetail()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalProcedureController.java:58), [LegalProcedureController.procedureSteps()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalProcedureController.java:74), [LegalProcedureController.forms()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalProcedureController.java:86), [LegalProcedureController.form()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalProcedureController.java:100), [LegalProcedureController.supplementaryInvestigationChecklist()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalProcedureController.java:111).
 
 ### CONT-09. IntakeDocumentController - 같은 파일 업무의 입력·출력 분기
 
@@ -142,7 +142,7 @@ IntakeDocumentController
 
 **왜 이렇게 나누거나 묶었나:** P04는 파일 검증·본문 저장, P05는 파일 조회·다운로드 감사 저장·bytes 반환이다. 같은 문의 파일과 접근 규칙을 공유하므로 IntakeDocumentService에 묶는다. 두 메서드는 각 요청에서 IntakeAccessService를 재사용한다.
 
-코드: [IntakeDocumentController.upload()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/IntakeDocumentController.java:25), [IntakeDocumentController.download()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/IntakeDocumentController.java:32).
+코드: [IntakeDocumentController.upload()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/IntakeDocumentController.java:25), [IntakeDocumentController.download()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/IntakeDocumentController.java:32).
 
 ### CONT-10. IntakeEventController - 단일 진입점 안의 신규·중복·충돌 분기
 
@@ -153,7 +153,7 @@ IntakeEventController
 
 **왜 이렇게 나누거나 묶었나:** P06은 eventId 기준 행동 보고 업무다. 새 ID는 저장, 같은 내용 재전송은 기존 결과, 같은 ID의 다른 내용은 충돌로 나뉜다. 신규·재시도를 같은 Service에서 처리해 중복 보고가 집계를 부풀리지 않게 한다.
 
-코드: [IntakeEventController.record()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/IntakeEventController.java:18).
+코드: [IntakeEventController.record()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/IntakeEventController.java:18).
 
 ### CONT-11. LegalGuardrailController - 공통 검사 Service의 입력 쪽 진입점
 
@@ -164,7 +164,7 @@ LegalGuardrailController
 
 **왜 이렇게 나누거나 묶었나:** S03은 입력 검사 전용 Controller이며 CostedGuardrailService.checkInput을 호출한다. S01·S02도 같은 Service 메서드를 내부 호출한다. 단독 검사와 Chat 내부 검사에서 예약·정산 규칙을 공유한다.
 
-코드: [LegalGuardrailController.checkInput()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalGuardrailController.java:26).
+코드: [LegalGuardrailController.checkInput()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalGuardrailController.java:26).
 
 ### CONT-12. LegalOutputGuardrailController - 공통 검사 Service의 출력 쪽 진입점
 
@@ -175,7 +175,7 @@ LegalOutputGuardrailController
 
 **왜 이렇게 나누거나 묶었나:** S04는 출력 검사 전용 Controller이며 CostedGuardrailService.checkOutput을 호출한다. 입력과 출력은 검사 대상·Client가 다르지만 비용 생애는 공통화했다. 로컬 출력 정책으로 즉시 차단되는 경우 외부 검사·비용 예약을 건너뛴다. 전체 Chat의 Privacy 마스킹과는 별도다.
 
-코드: [LegalOutputGuardrailController.checkOutput()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalOutputGuardrailController.java:26).
+코드: [LegalOutputGuardrailController.checkOutput()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalOutputGuardrailController.java:26).
 
 ### CONT-13. AgentRiskDecisionController - 분석·쓰기 책임의 독립 Service
 
@@ -186,7 +186,7 @@ AgentRiskDecisionController
 
 **왜 이렇게 나누거나 묶었나:** S05는 입력 신호로 점수·판정·권장 조치를 계산하고 위험·실행 이력을 저장한다. 조회·집계는 AgentRiskHistoryQueryService, 조건별 Incident 생성·상태는 RiskIncidentService로 나눈다. 분석 결과의 권장 조치가 외부 도구의 실제 실행을 자동 차단한다는 뜻은 아니다.
 
-코드: [AgentRiskDecisionController.analyze()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/AgentRiskDecisionController.java:22).
+코드: [AgentRiskDecisionController.analyze()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/AgentRiskDecisionController.java:22).
 
 ### CONT-14. AgentRiskHistoryController - 같은 위험 이력의 목록·집계 분기
 
@@ -198,7 +198,7 @@ AgentRiskHistoryController
 
 **왜 이렇게 나누거나 묶었나:** C17은 조건에 맞는 이력 목록, C15는 전체 이력의 등급·판정·권장 조치 집계다. 같은 저장 이력을 읽으므로 QueryService에 묶고 S05 분석·쓰기와 책임을 나눈다. C17에 riskLevel과 decision을 함께 주면 riskLevel이 우선한다.
 
-코드: [AgentRiskHistoryController.summary()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/AgentRiskHistoryController.java:30), [AgentRiskHistoryController.history()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/AgentRiskHistoryController.java:24).
+코드: [AgentRiskHistoryController.summary()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/AgentRiskHistoryController.java:30), [AgentRiskHistoryController.history()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/AgentRiskHistoryController.java:24).
 
 ### CONT-15. RiskIncidentController - 한 Incident의 생애주기를 묶음
 
@@ -211,7 +211,7 @@ RiskIncidentController
 
 **왜 이렇게 나누거나 묶었나:** C18 목록·C19 확인·C20 종결은 같은 RiskIncident를 읽고 바꾸는 업무다. 같은 Service가 S05의 조건별 생성과 C12의 열린 건수 조회도 담당한다. 문의 C10의 상태 전이 규칙이 Incident에도 자동 적용되는 것은 아니다.
 
-코드: [RiskIncidentController.findRecent()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/RiskIncidentController.java:24), [RiskIncidentController.acknowledge()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/RiskIncidentController.java:29), [RiskIncidentController.resolve()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/RiskIncidentController.java:34).
+코드: [RiskIncidentController.findRecent()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/RiskIncidentController.java:24), [RiskIncidentController.acknowledge()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/RiskIncidentController.java:29), [RiskIncidentController.resolve()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/RiskIncidentController.java:34).
 
 ### CONT-16. AdminDashboardController - 운영 화면의 요약·상세 조회 묶음
 
@@ -223,7 +223,7 @@ AdminDashboardController
 
 **왜 이렇게 나누거나 묶었나:** C12는 실행·위험·보안 이력 수, 열린 Incident 수, 위험 집계를 한 응답으로 조합한다. C14는 보안 이벤트 상세 목록이다. 운영 화면용 조합은 AdminDashboardService에 두고, 위험 집계·Incident 건수는 각 담당 Service를 재사용한다.
 
-코드: [AdminDashboardController.summary()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/AdminDashboardController.java:23), [AdminDashboardController.securityEvents()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/AdminDashboardController.java:28).
+코드: [AdminDashboardController.summary()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/AdminDashboardController.java:23), [AdminDashboardController.securityEvents()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/AdminDashboardController.java:28).
 
 ### CONT-17. MarketingDashboardController - 마케팅 읽기 모델로 데이터가 모임
 
@@ -234,7 +234,7 @@ MarketingDashboardController
 
 **왜 이렇게 나누거나 묶었나:** C13은 문의·검색 요청·행동 이벤트를 하나의 MarketingFunnelResponse로 조합한다. 운영·보안 C12와 화면 이름은 비슷해도 집계 대상과 해석이 달라 별도 Service다. 저장 행 수·DISTINCT 문의 수·현재 상태·보고 횟수를 구분한다.
 
-코드: [MarketingDashboardController.funnel()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/MarketingDashboardController.java:19).
+코드: [MarketingDashboardController.funnel()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/MarketingDashboardController.java:19).
 
 ### CONT-18. AuthController - 업무 Service 없이 인증·토큰을 순차 조합
 
@@ -245,7 +245,7 @@ AuthController
 
 **왜 이렇게 나누거나 묶었나:** C01은 AuthenticationManager.authenticate → JwtTokenProvider.createToken 순서다. 사용자 인증과 토큰 발급의 서로 다른 책임을 조합하며 AuthService라는 클래스는 없다.
 
-코드: [AuthController.login()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/security/AuthController.java:27).
+코드: [AuthController.login()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/security/AuthController.java:27).
 
 ### CONT-19. CurrentUserController - 업무 Service 없이 인증 결과를 읽음
 
@@ -256,7 +256,7 @@ CurrentUserController
 
 **왜 이렇게 나누거나 묶었나:** P01은 이미 검증된 Authentication의 사용자·역할을 응답으로 만든다. 별도 조회 업무·DB 읽기가 없어 CurrentUserService를 만들지 않았다.
 
-코드: [CurrentUserController.me()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/security/CurrentUserController.java:10).
+코드: [CurrentUserController.me()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/security/CurrentUserController.java:10).
 
 ## 2. 여러 호출자가 한곳으로 모이는 Service 9개
 
@@ -277,7 +277,7 @@ LegalIntakeRecordService ← 공통 처리로 모이는 곳
 
 **왜 공통으로 묶었나:** 같은 문의와 그 문의의 조건·검색 기록을 다룬다. Controller는 분류·등록·상태·메모·이력이라는 HTTP 진입점을 나누고 업무 규칙과 응답 구성은 공유한다.
 
-코드: [LegalIntakeRecordService.classifyPreview()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/LegalIntakeRecordService.java:70).
+코드: [LegalIntakeRecordService.classifyPreview()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/LegalIntakeRecordService.java:70).
 
 ### SHARE-02. CostedGuardrailService
 
@@ -293,7 +293,7 @@ CostedGuardrailService ← 공통 처리로 모이는 곳
 
 **왜 공통으로 묶었나:** 독립 입력·출력 검사와 Chat 내부 검사에서 비용 예약 → 외부 검사 → 보고/추정 정산이 같아 네 호출자가 재사용한다. S01·S02가 S03·S04 URL을 다시 HTTP 호출하는 것은 아니다.
 
-코드: [CostedGuardrailService.checkInput()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/cost/CostedGuardrailService.java:48).
+코드: [CostedGuardrailService.checkInput()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/cost/CostedGuardrailService.java:48).
 
 ### SHARE-03. AiCostControlService
 
@@ -308,7 +308,7 @@ AiCostControlService ← 공통 처리로 모이는 곳
 
 **왜 공통으로 묶었나:** 입력 검사·답변·출력 검사 비용을 같은 예산과 예약·정산 규칙으로 판단한다. 경로마다 별도 계산기를 두어 예산이 어긋나지 않도록 공통화한 구조다. 실제 사용 상태는 메모리이며 영속 청구 원장은 아니다.
 
-코드: [AiCostControlService.checkInputPageLimit()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/cost/AiCostControlService.java:108).
+코드: [AiCostControlService.checkInputPageLimit()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/cost/AiCostControlService.java:108).
 
 ### SHARE-04. PrivacyOutputGuardService
 
@@ -324,7 +324,7 @@ PrivacyOutputGuardService ← 공통 처리로 모이는 곳
 
 **왜 공통으로 묶었나:** 동기·SSE AI 출력, 문의 응답, 간단 안내 응답의 개인정보 보호 규칙을 재사용한다. 지정된 응답 필드를 마스킹하며 저장된 원문 전체를 자동 수정하는 처리는 아니다.
 
-코드: [PrivacyOutputGuardService.mask()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/riskengine/PrivacyOutputGuardService.java:26).
+코드: [PrivacyOutputGuardService.mask()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/riskengine/PrivacyOutputGuardService.java:26).
 
 ### SHARE-05. IntakeAccessService
 
@@ -338,7 +338,7 @@ IntakeAccessService ← 공통 처리로 모이는 곳
 
 **왜 공통으로 묶었나:** P02·P04·P05에서 문의 존재·소유자/관리자 판단을 일관되게 적용한다. P02는 Controller에서, P04·P05는 파일 Service에서 호출한다. 공유 사실만으로 C05·C09 등에 같은 소유권 검사가 적용되지는 않는다.
 
-코드: [IntakeAccessService.requireAccess()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/IntakeAccessService.java:16).
+코드: [IntakeAccessService.requireAccess()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/IntakeAccessService.java:16).
 
 ### SHARE-06. LegalFixedGuardService
 
@@ -352,7 +352,7 @@ LegalFixedGuardService ← 공통 처리로 모이는 곳
 
 **왜 공통으로 묶었나:** S01·S02가 같은 현재 입력의 고정 위험 규칙을 적용한다. JSON과 SSE의 응답 통로가 달라도 같은 입력 판단을 재사용한다.
 
-코드: [LegalFixedGuardService.check()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/riskengine/LegalFixedGuardService.java:99).
+코드: [LegalFixedGuardService.check()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/riskengine/LegalFixedGuardService.java:99).
 
 ### SHARE-07. LegalDynamicGuardService
 
@@ -366,7 +366,7 @@ LegalDynamicGuardService ← 공통 처리로 모이는 곳
 
 **왜 공통으로 묶었나:** S01·S02가 정규화된 sessionId를 기준으로 동일한 세션 위험 상태와 누적 규칙을 사용한다. 한 경로에서 누적된 위험을 다른 경로에서도 확인할 수 있다. S03·S04의 단독 검사에는 자동으로 이 누적 처리가 붙지 않는다.
 
-코드: [LegalDynamicGuardService.preCheck()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/riskengine/LegalDynamicGuardService.java:33).
+코드: [LegalDynamicGuardService.preCheck()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/riskengine/LegalDynamicGuardService.java:33).
 
 ### SHARE-08. AgentRiskHistoryQueryService
 
@@ -380,7 +380,7 @@ AgentRiskHistoryQueryService ← 공통 처리로 모이는 곳
 
 **왜 공통으로 묶었나:** C15 위험 집계와 C12 운영 요약의 위험 집계가 같은 summarize를 사용한다. C17 목록도 같은 위험 이력을 읽는다. 집계 기준의 중복 구현을 줄이고 읽기 책임을 분석·쓰기에서 나눈다.
 
-코드: [AgentRiskHistoryQueryService.summarize()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/AgentRiskHistoryQueryService.java:41).
+코드: [AgentRiskHistoryQueryService.summarize()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/AgentRiskHistoryQueryService.java:41).
 
 ### SHARE-09. RiskIncidentService
 
@@ -395,7 +395,7 @@ RiskIncidentService ← 공통 처리로 모이는 곳
 
 **왜 공통으로 묶었나:** S05 조건별 생성, C18~C20 목록·상태 변경, C12 열린 건수 조회가 모두 같은 Incident의 생애와 상태를 다룬다. 생성·조회·변경의 규칙과 저장 대상을 한곳에서 유지한다.
 
-코드: [RiskIncidentService.countOpen()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/RiskIncidentService.java:69).
+코드: [RiskIncidentService.countOpen()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/RiskIncidentService.java:69).
 
 ## 3. Service 내부에서 나뉘거나 다시 모이는 업무 흐름
 
@@ -409,7 +409,7 @@ C03 실제 문의 등록 ─┘
                   └─ C03: 문의·자료 종류·검색 조건 저장
 ```
 
-**왜:** 같은 입력을 미리 본 결과와 실제 등록의 사건 분류 기준을 맞춘다. C04 MinimalLegalIntakeService에도 유사한 분류 코드가 있지만 현재 이 분류 helper를 공유하는 호출은 아니다. 같은 개념·같은 저장 테이블·이름 유사성만으로 공통 Service라고 판단하지 않는다. 근거: [LegalIntakeRecordService.classifyPreview()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/LegalIntakeRecordService.java:70), [LegalIntakeRecordService.create()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/LegalIntakeRecordService.java:107), [MinimalLegalIntakeService.analyze()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/legal/MinimalLegalIntakeService.java:21).
+**왜:** 같은 입력을 미리 본 결과와 실제 등록의 사건 분류 기준을 맞춘다. C04 MinimalLegalIntakeService에도 유사한 분류 코드가 있지만 현재 이 분류 helper를 공유하는 호출은 아니다. 같은 개념·같은 저장 테이블·이름 유사성만으로 공통 Service라고 판단하지 않는다. 근거: [LegalIntakeRecordService.classifyPreview()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/LegalIntakeRecordService.java:70), [LegalIntakeRecordService.create()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/LegalIntakeRecordService.java:107), [MinimalLegalIntakeService.analyze()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/legal/MinimalLegalIntakeService.java:21).
 
 ### INNER-02. 문의 상세·목록·등록 응답이 같은 조합으로 모임
 
@@ -421,7 +421,7 @@ C09 목록 조회 ─┘  ├─ 문의 정보 + 자료 종류 + 최신 검색 �
                  └─ 지정 개인정보 필드를 마스킹한 응답
 ```
 
-**왜:** 같은 문의를 어느 화면에서 읽어도 응답 구조와 보호 규칙을 맞춘다. 메모 C11의 단독 응답과 상세·목록에 포함된 메모도 toMemoResponse를 공유한다. 저장된 원문을 일괄 수정하는 처리가 아니다. 근거: [LegalIntakeRecordService.toIntakeResponse()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/LegalIntakeRecordService.java:256), [LegalIntakeRecordService.toMemoResponse()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/LegalIntakeRecordService.java:100).
+**왜:** 같은 문의를 어느 화면에서 읽어도 응답 구조와 보호 규칙을 맞춘다. 메모 C11의 단독 응답과 상세·목록에 포함된 메모도 toMemoResponse를 공유한다. 저장된 원문을 일괄 수정하는 처리가 아니다. 근거: [LegalIntakeRecordService.toIntakeResponse()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/LegalIntakeRecordService.java:256), [LegalIntakeRecordService.toMemoResponse()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/LegalIntakeRecordService.java:100).
 
 ### INNER-03. 검색 기록의 여러 진입점이 같은 검색 응답으로 모임
 
@@ -432,7 +432,7 @@ C08 결과 스냅샷 저장 ──────┘  → 요청 + 검색 조건 + 
 P02 문의별 이력 → findSearchRequests() → 각 findSearchRequest() 재사용
 ```
 
-**왜:** 요청 생성·조회·결과 추가가 같은 검색 기록 모델을 반환한다. P02에서 findSearchRequest를 호출하는 것은 내부 Java 메서드 호출이며 C07 URL을 다시 요청하는 것이 아니다. C08의 displayOrder가 없으면 현재 결과 수 + 1로 채운다. C06·C08은 실제 외부 검색을 실행하거나 검색 완료 상태로 자동 전환하지 않는다. 근거: [LegalIntakeRecordService.toSearchRequestResponse()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/LegalIntakeRecordService.java:290), [LegalIntakeRecordService.findSearchRequests()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/LegalIntakeRecordService.java:176), [LegalIntakeRecordService.addSearchResult()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/LegalIntakeRecordService.java:215), [LegalIntakeRecordService.nextDisplayOrder()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/LegalIntakeRecordService.java:336).
+**왜:** 요청 생성·조회·결과 추가가 같은 검색 기록 모델을 반환한다. P02에서 findSearchRequest를 호출하는 것은 내부 Java 메서드 호출이며 C07 URL을 다시 요청하는 것이 아니다. C08의 displayOrder가 없으면 현재 결과 수 + 1로 채운다. C06·C08은 실제 외부 검색을 실행하거나 검색 완료 상태로 자동 전환하지 않는다. 근거: [LegalIntakeRecordService.toSearchRequestResponse()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/LegalIntakeRecordService.java:290), [LegalIntakeRecordService.findSearchRequests()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/LegalIntakeRecordService.java:176), [LegalIntakeRecordService.addSearchResult()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/LegalIntakeRecordService.java:215), [LegalIntakeRecordService.nextDisplayOrder()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/LegalIntakeRecordService.java:336).
 
 ### INNER-04. C10은 조회·정책·변경 결과로 나뉨
 
@@ -443,7 +443,7 @@ P02 문의별 이력 → findSearchRequests() → 각 findSearchRequest() 재사
 └─ CLOSED 이탈 / SUBMITTED 복귀: 금지 · 409
 ```
 
-**왜:** Service는 대상 조회·업무 조율·HTTP 오류 변환을 맡고, 상태 자체의 전이 규칙은 Entity·Enum에 둔다. 문의 없음은 조회 단계의 404다. Incident의 상태 변경에 이 규칙이 자동 공유되지는 않는다. 근거: [LegalIntakeRecordService.updateStatus()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/LegalIntakeRecordService.java:81), [LegalIntake.changeStatus()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/entity/LegalIntake.java:238), [IntakeStatus.canChangeTo()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/legal/IntakeStatus.java:10).
+**왜:** Service는 대상 조회·업무 조율·HTTP 오류 변환을 맡고, 상태 자체의 전이 규칙은 Entity·Enum에 둔다. 문의 없음은 조회 단계의 404다. Incident의 상태 변경에 이 규칙이 자동 공유되지는 않는다. 근거: [LegalIntakeRecordService.updateStatus()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/LegalIntakeRecordService.java:81), [LegalIntake.changeStatus()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/entity/LegalIntake.java:238), [IntakeStatus.canChangeTo()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/legal/IntakeStatus.java:10).
 
 ### INNER-05. Reference는 전체·부분 조회로 갈라지고 상세에서 다시 조합
 
@@ -456,7 +456,7 @@ R05: formCode로 양식 한 개
 R06: 고정 안내 → DB 조회 없이 반환
 ```
 
-**왜:** 동일 Reference를 화면이 필요한 크기로 제공한다. R02·R03·R04의 해당 경로는 findProcedure를 공유하며, 없는 code의 예외도 같은 helper에서 발생한다. R06이 같은 Service에 있어도 모든 요청에서 Repository를 쓰는 것은 아니다. 근거: [LegalProcedureService.findProcedureDetail()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/LegalProcedureService.java:85), [LegalProcedureService.findProcedureSteps()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/LegalProcedureService.java:112), [LegalProcedureService.findForms()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/LegalProcedureService.java:128), [LegalProcedureService.findProcedure()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/LegalProcedureService.java:194).
+**왜:** 동일 Reference를 화면이 필요한 크기로 제공한다. R02·R03·R04의 해당 경로는 findProcedure를 공유하며, 없는 code의 예외도 같은 helper에서 발생한다. R06이 같은 Service에 있어도 모든 요청에서 Repository를 쓰는 것은 아니다. 근거: [LegalProcedureService.findProcedureDetail()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/LegalProcedureService.java:85), [LegalProcedureService.findProcedureSteps()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/LegalProcedureService.java:112), [LegalProcedureService.findForms()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/LegalProcedureService.java:128), [LegalProcedureService.findProcedure()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/LegalProcedureService.java:194).
 
 ### INNER-06. P04·P05는 파일 생애를 묶고 접근 검사를 공유
 
@@ -465,7 +465,7 @@ P04 upload → 공통 접근 검사 → 파일 크기·이름·종류·내용 �
 P05 download → 공통 접근 검사 → 문의에 속한 실제 파일 확인 → 다운로드 감사 저장 → bytes·헤더
 ```
 
-**왜:** 같은 문의 파일의 입력·출력을 한곳에서 다루면서 권한 규칙은 IntakeAccessService로 분리한다. 입력 검사 실패는 400·413·415 등의 해당 경로로 끝나며 잘못된 파일을 저장하지 않는다. C03의 자료 종류 선택과 실제 파일 업로드는 서로 다른 처리다. 근거: [IntakeDocumentService.upload()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/IntakeDocumentService.java:41), [IntakeDocumentService.download()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/IntakeDocumentService.java:79), [IntakeAccessService.requireAccess()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/IntakeAccessService.java:16).
+**왜:** 같은 문의 파일의 입력·출력을 한곳에서 다루면서 권한 규칙은 IntakeAccessService로 분리한다. 입력 검사 실패는 400·413·415 등의 해당 경로로 끝나며 잘못된 파일을 저장하지 않는다. C03의 자료 종류 선택과 실제 파일 업로드는 서로 다른 처리다. 근거: [IntakeDocumentService.upload()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/IntakeDocumentService.java:41), [IntakeDocumentService.download()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/IntakeDocumentService.java:79), [IntakeAccessService.requireAccess()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/IntakeAccessService.java:16).
 
 ### INNER-07. P06 신규·재시도·충돌이 한 중복 처리로 모임
 
@@ -477,7 +477,7 @@ eventId 조회
 동시 저장의 유일키 충돌 → 재조회 → 같은 duplicate()로 합류
 ```
 
-**왜:** 같은 행동 보고가 재전송돼도 같은 규칙으로 판정하고 중복 집계를 막는다. SUMMARY_VIEWED는 intakeId가 필요하고, 문의 ID가 있으면 문의 존재·sessionId 일치를 먼저 확인한다. sessionId 일치는 로그인 사용자 소유권 검사와 같은 기능이 아니다. 근거: [IntakeEventService.record()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/IntakeEventService.java:26), [IntakeEventService.duplicate()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/IntakeEventService.java:51).
+**왜:** 같은 행동 보고가 재전송돼도 같은 규칙으로 판정하고 중복 집계를 막는다. SUMMARY_VIEWED는 intakeId가 필요하고, 문의 ID가 있으면 문의 존재·sessionId 일치를 먼저 확인한다. sessionId 일치는 로그인 사용자 소유권 검사와 같은 기능이 아니다. 근거: [IntakeEventService.record()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/IntakeEventService.java:26), [IntakeEventService.duplicate()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/IntakeEventService.java:51).
 
 ### INNER-08. S01·S02의 성공 경로와 조기 종료
 
@@ -488,7 +488,7 @@ eventId 조회
 └─ 외부·연결 오류: fallback / error · 필요한 비용 정산
 ```
 
-**왜:** 검사들은 순서와 선행 결과가 필요한 단계다. 모든 Service를 동시에 실행하는 분기라고 읽지 않는다. 두 Chat Service는 전달 방식을 나누면서 같은 Guard·Cost·Privacy를 공유한다. 외부 출력 검사를 통과한 뒤 개인정보 마스킹을 수행한다. S02의 원문 조각은 pending에 모이고 전체 검사 후에 전송된다. 근거: [AiService.chat()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/AiService.java:67), [AiStreamingService.stream()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/AiStreamingService.java:64), [AiStreamingService.flushCompletedResponse()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/AiStreamingService.java:243).
+**왜:** 검사들은 순서와 선행 결과가 필요한 단계다. 모든 Service를 동시에 실행하는 분기라고 읽지 않는다. 두 Chat Service는 전달 방식을 나누면서 같은 Guard·Cost·Privacy를 공유한다. 외부 출력 검사를 통과한 뒤 개인정보 마스킹을 수행한다. S02의 원문 조각은 pending에 모이고 전체 검사 후에 전송된다. 근거: [AiService.chat()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/AiService.java:67), [AiStreamingService.stream()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/AiStreamingService.java:64), [AiStreamingService.flushCompletedResponse()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/AiStreamingService.java:243).
 
 ### INNER-09. 입력·출력 검사는 다른 Client, 비용 생애는 공통
 
@@ -502,7 +502,7 @@ CostedGuardrailService
 공통 check → 예약 → 외부 검사 → 보고/추정 정산 → 검사 결과
 ```
 
-**왜:** 입력과 출력의 대상·검사 API는 다르지만 비용과 오류 정산의 생애는 같다. 검사 Client의 차이는 유지하고 같은 비용 처리를 generic check로 모았다. 근거: [CostedGuardrailService.checkInput()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/cost/CostedGuardrailService.java:48), [CostedGuardrailService.checkOutput()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/cost/CostedGuardrailService.java:53), [CostedGuardrailService.check()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/cost/CostedGuardrailService.java:62).
+**왜:** 입력과 출력의 대상·검사 API는 다르지만 비용과 오류 정산의 생애는 같다. 검사 Client의 차이는 유지하고 같은 비용 처리를 generic check로 모았다. 근거: [CostedGuardrailService.checkInput()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/cost/CostedGuardrailService.java:48), [CostedGuardrailService.checkOutput()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/cost/CostedGuardrailService.java:53), [CostedGuardrailService.check()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/cost/CostedGuardrailService.java:62).
 
 ### INNER-10. 비용은 세 단계에서 한 예약·정산 규칙으로 모임
 
@@ -516,7 +516,7 @@ CostedGuardrailService
 S02 중단: 외부 호출 전 → 예약 해제 / 외부 호출 후 usage 미확인 → 추정 정산
 ```
 
-**왜:** 여러 호출 경로의 사용액·예약액을 같은 전체·하루·세션 예산으로 판단한다. recordUsage의 예약 종료 플래그가 중복 정산을 막는다. 앞 단계의 발생 비용은 뒤 단계 차단으로 자동 취소되지 않는다. 근거: [AiCostControlService.reserveStageWithBlock()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/cost/AiCostControlService.java:155), [AiCostControlService.recordUsage()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/cost/AiCostControlService.java:194), [AiStreamingService.settleInterrupted()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/AiStreamingService.java:208).
+**왜:** 여러 호출 경로의 사용액·예약액을 같은 전체·하루·세션 예산으로 판단한다. recordUsage의 예약 종료 플래그가 중복 정산을 막는다. 앞 단계의 발생 비용은 뒤 단계 차단으로 자동 취소되지 않는다. 근거: [AiCostControlService.reserveStageWithBlock()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/cost/AiCostControlService.java:155), [AiCostControlService.recordUsage()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/cost/AiCostControlService.java:194), [AiStreamingService.settleInterrupted()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/AiStreamingService.java:208).
 
 ### INNER-11. S05는 신호·점수·판정·권장 조치가 단계적으로 갈라짐
 
@@ -529,7 +529,7 @@ S02 중단: 외부 호출 전 → 예약 해제 / 외부 호출 후 usage 미확
   → 위험 이력 + 실행 이력 저장 → 조건별 Incident 생성
 ```
 
-**왜:** 신호·위험 등급·판정·권장 조치는 같은 값이 아니므로 계산 책임을 메서드로 나눴다. policy violation·external call·retry 등의 조합이 decision의 우선 분기에 영향을 준다. 계산 결과로 실제 외부 API나 DB 작업을 실행하는 Agent는 아니다. 근거: [AgentRiskDecisionService.analyze()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/AgentRiskDecisionService.java:42), [AgentRiskDecisionService.decision()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/AgentRiskDecisionService.java:157), [AgentRiskDecisionService.riskLevel()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/AgentRiskDecisionService.java:191), [AgentRiskDecisionService.recommendedAction()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/AgentRiskDecisionService.java:203).
+**왜:** 신호·위험 등급·판정·권장 조치는 같은 값이 아니므로 계산 책임을 메서드로 나눴다. policy violation·external call·retry 등의 조합이 decision의 우선 분기에 영향을 준다. 계산 결과로 실제 외부 API나 DB 작업을 실행하는 Agent는 아니다. 근거: [AgentRiskDecisionService.analyze()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/AgentRiskDecisionService.java:42), [AgentRiskDecisionService.decision()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/AgentRiskDecisionService.java:157), [AgentRiskDecisionService.riskLevel()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/AgentRiskDecisionService.java:191), [AgentRiskDecisionService.recommendedAction()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/AgentRiskDecisionService.java:203).
 
 ### INNER-12. 위험 이력은 분석·목록·집계로 분리하고 집계를 재사용
 
@@ -542,7 +542,7 @@ C17: AgentRiskHistoryQueryService.findRecent
 C15와 C12: AgentRiskHistoryQueryService.summarize → 같은 전체 위험 집계
 ```
 
-**왜:** 같은 위험 데이터라도 쓰기·판정과 읽기·통계의 변경 이유가 다르다. 목록·집계는 QueryService에 두고 운영 대시보드가 같은 집계를 재사용한다. C17에 두 필터를 함께 전달해도 AND 조건으로 합쳐지지 않는다. 근거: [AgentRiskHistoryQueryService.findRecent()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/AgentRiskHistoryQueryService.java:24), [AgentRiskHistoryQueryService.summarize()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/AgentRiskHistoryQueryService.java:41), [AdminDashboardService.summary()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/AdminDashboardService.java:35).
+**왜:** 같은 위험 데이터라도 쓰기·판정과 읽기·통계의 변경 이유가 다르다. 목록·집계는 QueryService에 두고 운영 대시보드가 같은 집계를 재사용한다. C17에 두 필터를 함께 전달해도 AND 조건으로 합쳐지지 않는다. 근거: [AgentRiskHistoryQueryService.findRecent()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/AgentRiskHistoryQueryService.java:24), [AgentRiskHistoryQueryService.summarize()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/AgentRiskHistoryQueryService.java:41), [AdminDashboardService.summary()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/AdminDashboardService.java:35).
 
 ### INNER-13. Incident는 생성 조건에서 나뉘고 생애주기로 모임
 
@@ -558,7 +558,7 @@ S05 분석 결과 → RiskIncidentService.createIfNeeded
 └─ C12 내부: countOpen → 열린 건수만 재사용
 ```
 
-**왜:** 위험 분석은 Incident가 필요한지 결과를 만들고, Incident Service는 Incident 자체의 생성·조회·상태를 맡는다. S05가 C18~C20 HTTP API를 자동 호출하는 것은 아니다. 근거: [RiskIncidentService.createIfNeeded()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/RiskIncidentService.java:23), [RiskIncidentService.acknowledge()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/RiskIncidentService.java:55), [RiskIncidentService.resolve()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/RiskIncidentService.java:62), [RiskIncidentService.countOpen()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/RiskIncidentService.java:69).
+**왜:** 위험 분석은 Incident가 필요한지 결과를 만들고, Incident Service는 Incident 자체의 생성·조회·상태를 맡는다. S05가 C18~C20 HTTP API를 자동 호출하는 것은 아니다. 근거: [RiskIncidentService.createIfNeeded()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/RiskIncidentService.java:23), [RiskIncidentService.acknowledge()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/RiskIncidentService.java:55), [RiskIncidentService.resolve()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/RiskIncidentService.java:62), [RiskIncidentService.countOpen()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/RiskIncidentService.java:69).
 
 ### INNER-14. 여러 자료가 하나의 화면용 결과로 모이는 조합
 
@@ -572,13 +572,13 @@ S05 분석 결과 → RiskIncidentService.createIfNeeded
 | C12 운영 요약 | 실행·위험·보안 이력 수 + 열린 Incident 수 + 위험 집계 | 운영 화면의 한 요약 DTO. 일부 값은 담당 Service를 재사용 |
 | C13 마케팅 | 문의·검색 행 수 + DISTINCT 문의 수 + 현재 준비 상태 + 행동 보고 횟수 | 마케팅 읽기 모델 하나로 제공하되 집계 단위는 구분 |
 
-집계를 묶는다고 여러 API를 다시 HTTP 호출하거나 병렬 조회를 자동 수행하는 것은 아니다. C12와 C13은 목적·자료·집계 의미가 달라 별도 Service를 유지한다. 근거: [AdminDashboardService.summary()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/AdminDashboardService.java:35), [MarketingDashboardService.funnel()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/MarketingDashboardService.java:32), [LegalProcedureService.findProcedureDetail()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/LegalProcedureService.java:85).
+집계를 묶는다고 여러 API를 다시 HTTP 호출하거나 병렬 조회를 자동 수행하는 것은 아니다. C12와 C13은 목적·자료·집계 의미가 달라 별도 Service를 유지한다. 근거: [AdminDashboardService.summary()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/AdminDashboardService.java:35), [MarketingDashboardService.funnel()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/MarketingDashboardService.java:32), [LegalProcedureService.findProcedureDetail()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/LegalProcedureService.java:85).
 
 ### INNER-15. 보안·관측은 공통 경계이고 업무 Service와 역할이 다름
 
 여러 업무 요청은 SecurityConfig의 경로별 정책을 먼저 적용받고, 해당 /api 경로는 TraceIdInterceptor를 사용한다. S01·S02는 AiMetricRecorder를 공유하고 Dynamic·Cost도 MeterRegistry에 각각 관측값을 등록한다. C16은 같은 Registry를 노출한다. 인증 실패·접근 거절의 SecurityEventHistory는 별도 기록 경로이며, Chat 차단 Counter가 같은 DB 감사 행으로 자동 합쳐지는 것은 아니다. S02에는 S01과 같은 전체·단계별 Timer 호출이 붙어 있지 않다.
 
-이는 Controller들이 공통 업무 Service를 호출하는 관계와 구분되는 HTTP 경계·관측 모듈의 재사용이다. 근거: [SecurityConfig.applicationSecurity()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/config/SecurityConfig.java:66), [SecurityConfig.actuatorSecurity()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/config/SecurityConfig.java:42), [WebMvcConfig.addInterceptors()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/config/WebMvcConfig.java:23), [AiMetricRecorder.recordRequest()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/support/AiMetricRecorder.java:34), [AiMetricRecorder.stopStage()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/support/AiMetricRecorder.java:27).
+이는 Controller들이 공통 업무 Service를 호출하는 관계와 구분되는 HTTP 경계·관측 모듈의 재사용이다. 근거: [SecurityConfig.applicationSecurity()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/config/SecurityConfig.java:66), [SecurityConfig.actuatorSecurity()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/config/SecurityConfig.java:42), [WebMvcConfig.addInterceptors()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/config/WebMvcConfig.java:23), [AiMetricRecorder.recordRequest()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/support/AiMetricRecorder.java:34), [AiMetricRecorder.stopStage()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/support/AiMetricRecorder.java:27).
 
 ## 4. 실제 업무 Service가 없거나 아직 연결되지 않은 항목
 
@@ -618,40 +618,40 @@ S05 분석 결과 → RiskIncidentService.createIfNeeded
 
 | API | 기능 | Controller 메서드 | 직접 연결·예외 |
 |---|---|---|---|
-| C01 | 로그인 | [AuthController.login()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/security/AuthController.java:27) | AuthenticationManager.authenticate() → JwtTokenProvider.createToken() |
-| C02 | 사건 분류 미리보기 | [LegalIntakeClassificationController.preview()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalIntakeClassificationController.java:22) | LegalIntakeRecordService.classifyPreview() |
-| C03 | 문의 등록 | [LegalIntakeRecordController.create()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalIntakeRecordController.java:34) | S.create() |
-| C04 | 간단 안내 생성 | [MinimalLegalIntakeController.analyze()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/legal/MinimalLegalIntakeController.java:20) | S.analyze() |
-| C05 | 문의 상세 | [LegalIntakeRecordController.findById()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalIntakeRecordController.java:44) | S.findById() |
-| C06 | 검색 요청 생성 | [LegalIntakeRecordController.createSearchRequest()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalIntakeRecordController.java:50) | S.createSearchRequest() |
-| C07 | 검색 요청 상세 | [LegalIntakeRecordController.findSearchRequest()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalIntakeRecordController.java:56) | S.findSearchRequest() |
-| C08 | 결과 스냅샷 저장 | [LegalIntakeRecordController.addSearchResult()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalIntakeRecordController.java:62) | S.addSearchResult() |
-| C09 | 문의 목록 | [LegalIntakeRecordController.findRecent()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalIntakeRecordController.java:39) | S.findRecent() |
-| C10 | 상태 변경 | [LegalIntakeStatusController.update()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalIntakeStatusController.java:23) | LegalIntakeRecordService.updateStatus() |
-| C11 | 상담 메모 추가 | [ConsultationMemoController.create()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/ConsultationMemoController.java:26) | LegalIntakeRecordService.createMemo() |
-| C12 | 운영 요약 | [AdminDashboardController.summary()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/AdminDashboardController.java:23) | S.summary() |
-| C13 | 마케팅 기본 집계 | [MarketingDashboardController.funnel()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/MarketingDashboardController.java:19) | S.funnel() |
-| C14 | 최근 보안 이벤트 | [AdminDashboardController.securityEvents()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/AdminDashboardController.java:28) | S.recentSecurityEvents() |
-| C15 | 위험 집계 | [AgentRiskHistoryController.summary()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/AgentRiskHistoryController.java:30) | AgentRiskHistoryQueryService.summarize() |
+| C01 | 로그인 | [AuthController.login()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/security/AuthController.java:27) | AuthenticationManager.authenticate() → JwtTokenProvider.createToken() |
+| C02 | 사건 분류 미리보기 | [LegalIntakeClassificationController.preview()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalIntakeClassificationController.java:22) | LegalIntakeRecordService.classifyPreview() |
+| C03 | 문의 등록 | [LegalIntakeRecordController.create()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalIntakeRecordController.java:34) | S.create() |
+| C04 | 간단 안내 생성 | [MinimalLegalIntakeController.analyze()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/legal/MinimalLegalIntakeController.java:20) | S.analyze() |
+| C05 | 문의 상세 | [LegalIntakeRecordController.findById()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalIntakeRecordController.java:44) | S.findById() |
+| C06 | 검색 요청 생성 | [LegalIntakeRecordController.createSearchRequest()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalIntakeRecordController.java:50) | S.createSearchRequest() |
+| C07 | 검색 요청 상세 | [LegalIntakeRecordController.findSearchRequest()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalIntakeRecordController.java:56) | S.findSearchRequest() |
+| C08 | 결과 스냅샷 저장 | [LegalIntakeRecordController.addSearchResult()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalIntakeRecordController.java:62) | S.addSearchResult() |
+| C09 | 문의 목록 | [LegalIntakeRecordController.findRecent()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalIntakeRecordController.java:39) | S.findRecent() |
+| C10 | 상태 변경 | [LegalIntakeStatusController.update()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalIntakeStatusController.java:23) | LegalIntakeRecordService.updateStatus() |
+| C11 | 상담 메모 추가 | [ConsultationMemoController.create()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/ConsultationMemoController.java:26) | LegalIntakeRecordService.createMemo() |
+| C12 | 운영 요약 | [AdminDashboardController.summary()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/AdminDashboardController.java:23) | S.summary() |
+| C13 | 마케팅 기본 집계 | [MarketingDashboardController.funnel()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/MarketingDashboardController.java:19) | S.funnel() |
+| C14 | 최근 보안 이벤트 | [AdminDashboardController.securityEvents()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/AdminDashboardController.java:28) | S.recentSecurityEvents() |
+| C15 | 위험 집계 | [AgentRiskHistoryController.summary()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/AgentRiskHistoryController.java:30) | AgentRiskHistoryQueryService.summarize() |
 | C16 | Prometheus 지표 | Spring Boot Actuator | ADMIN Basic → MeterRegistry |
-| C17 | 위험 이력 | [AgentRiskHistoryController.history()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/AgentRiskHistoryController.java:24) | AgentRiskHistoryQueryService.findRecent() |
-| C18 | Incident 목록 | [RiskIncidentController.findRecent()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/RiskIncidentController.java:24) | S.findRecent() |
-| C19 | Incident 확인 | [RiskIncidentController.acknowledge()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/RiskIncidentController.java:29) | S.acknowledge() |
-| C20 | Incident 종결 | [RiskIncidentController.resolve()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/RiskIncidentController.java:34) | S.resolve() |
-| R01 | 절차 목록 | [LegalProcedureController.procedures()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalProcedureController.java:40) | S.findProcedures() |
-| R02 | 절차 상세 | [LegalProcedureController.procedureDetail()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalProcedureController.java:58) | S.findProcedureDetail() |
-| R03 | 절차 단계 | [LegalProcedureController.procedureSteps()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalProcedureController.java:74) | S.findProcedureSteps() |
-| R04 | 양식 목록 | [LegalProcedureController.forms()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalProcedureController.java:86) | S.findForms() |
-| R05 | 양식 상세 | [LegalProcedureController.form()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalProcedureController.java:100) | S.findForm() |
-| R06 | 형사 보완수사 체크리스트 | [LegalProcedureController.supplementaryInvestigationChecklist()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalProcedureController.java:111) | S.supplementaryInvestigationChecklist() |
-| S01 | 동기 AI Chat | [AiController.chat()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/AiController.java:28) | S.chat() |
-| S02 | SSE AI Chat | [AiController.chatStream()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/AiController.java:33) | AiStreamingService.stream() |
-| S03 | Input Guardrail 단독 검사 | [LegalGuardrailController.checkInput()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalGuardrailController.java:26) | CostedGuardrailService.checkInput() |
-| S04 | Output Guardrail 단독 검사 | [LegalOutputGuardrailController.checkOutput()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalOutputGuardrailController.java:26) | CostedGuardrailService.checkOutput() |
-| S05 | Agent 위험 분석 | [AgentRiskDecisionController.analyze()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/AgentRiskDecisionController.java:22) | S.analyze() |
-| P01 | 내 정보 | [CurrentUserController.me()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/security/CurrentUserController.java:10) | Authentication에서 직접 응답 |
-| P02 | 문의별 검색 이력 | [IntakeSearchHistoryController.history()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/IntakeSearchHistoryController.java:24) | IntakeAccessService.requireAccess() → LegalIntakeRecordService.findSearchRequests() |
+| C17 | 위험 이력 | [AgentRiskHistoryController.history()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/AgentRiskHistoryController.java:24) | AgentRiskHistoryQueryService.findRecent() |
+| C18 | Incident 목록 | [RiskIncidentController.findRecent()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/RiskIncidentController.java:24) | S.findRecent() |
+| C19 | Incident 확인 | [RiskIncidentController.acknowledge()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/RiskIncidentController.java:29) | S.acknowledge() |
+| C20 | Incident 종결 | [RiskIncidentController.resolve()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/RiskIncidentController.java:34) | S.resolve() |
+| R01 | 절차 목록 | [LegalProcedureController.procedures()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalProcedureController.java:40) | S.findProcedures() |
+| R02 | 절차 상세 | [LegalProcedureController.procedureDetail()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalProcedureController.java:58) | S.findProcedureDetail() |
+| R03 | 절차 단계 | [LegalProcedureController.procedureSteps()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalProcedureController.java:74) | S.findProcedureSteps() |
+| R04 | 양식 목록 | [LegalProcedureController.forms()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalProcedureController.java:86) | S.findForms() |
+| R05 | 양식 상세 | [LegalProcedureController.form()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalProcedureController.java:100) | S.findForm() |
+| R06 | 형사 보완수사 체크리스트 | [LegalProcedureController.supplementaryInvestigationChecklist()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalProcedureController.java:111) | S.supplementaryInvestigationChecklist() |
+| S01 | 동기 AI Chat | [AiController.chat()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/AiController.java:28) | S.chat() |
+| S02 | SSE AI Chat | [AiController.chatStream()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/AiController.java:33) | AiStreamingService.stream() |
+| S03 | Input Guardrail 단독 검사 | [LegalGuardrailController.checkInput()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalGuardrailController.java:26) | CostedGuardrailService.checkInput() |
+| S04 | Output Guardrail 단독 검사 | [LegalOutputGuardrailController.checkOutput()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalOutputGuardrailController.java:26) | CostedGuardrailService.checkOutput() |
+| S05 | Agent 위험 분석 | [AgentRiskDecisionController.analyze()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/AgentRiskDecisionController.java:22) | S.analyze() |
+| P01 | 내 정보 | [CurrentUserController.me()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/security/CurrentUserController.java:10) | Authentication에서 직접 응답 |
+| P02 | 문의별 검색 이력 | [IntakeSearchHistoryController.history()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/IntakeSearchHistoryController.java:24) | IntakeAccessService.requireAccess() → LegalIntakeRecordService.findSearchRequests() |
 | P03 | 실제 외부 검색 실행 · 설계안 | 미구현 | 실제 외부 검색 실행 설계 |
-| P04 | 파일 업로드 | [IntakeDocumentController.upload()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/IntakeDocumentController.java:25) | S.upload() |
-| P05 | 파일 다운로드 | [IntakeDocumentController.download()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/IntakeDocumentController.java:32) | S.download() |
-| P06 | 행동 이벤트 기록 | [IntakeEventController.record()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/IntakeEventController.java:18) | S.record() |
+| P04 | 파일 업로드 | [IntakeDocumentController.upload()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/IntakeDocumentController.java:25) | S.upload() |
+| P05 | 파일 다운로드 | [IntakeDocumentController.download()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/IntakeDocumentController.java:32) | S.download() |
+| P06 | 행동 이벤트 기록 | [IntakeEventController.record()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/IntakeEventController.java:18) | S.record() |

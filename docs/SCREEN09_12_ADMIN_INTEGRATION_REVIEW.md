@@ -150,25 +150,25 @@ I.riskHistoryId=2 ↔ C17 H.id=2, Trace 보존
 
 익명으로 C12/C13/C14/C15/C17/C18 조회와 C19/C20 변경이 성공했다. 이전 실제 API 시험에서는 USER JWT의 C12도 200이었다. C16만 익명 401·USER Basic 403·ADMIN JWT 401·ADMIN Basic 200을 구분한다. 메뉴의 관리자 표시나 `/api/admin` 경로는 서버 인가를 대신하지 않는다.
 
-근거: [SecurityConfig.java:78](../backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/config/SecurityConfig.java#L78), [기존 실제 API 증거](../output/operator-09-12-api-review/verification.json), 최신 traffic.json. 운영 전 관리자 인가와 프런트 인증 전달을 함께 연결해야 한다. 서버만 인증 필수로 바꾸면 현재 일반 API 호출은 401이 되므로 동시 정리가 필요하다. 이번 검수에서 권한 정책을 임의 변경하지 않았다.
+근거: [SecurityConfig.java:78](../backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/config/SecurityConfig.java#L78), [기존 실제 API 증거](../output/operator-09-12-api-review/verification.json), 최신 traffic.json. 운영 전 관리자 인가와 프런트 인증 전달을 함께 연결해야 한다. 서버만 인증 필수로 바꾸면 현재 일반 API 호출은 401이 되므로 동시 정리가 필요하다. 이번 검수에서 권한 정책을 임의 변경하지 않았다.
 
 ### 6.2 P1 · C17에 userInput 원문 포함
 
 이전 실제 API 시험에서 `SYNTHETIC_PRIVATE_MARKER_010-1234-5678`이라는 가상 입력을 익명 HIGH 조회로 그대로 받았다. React는 원문을 렌더링하지 않지만 네트워크 응답에서는 읽을 수 있다. 운영자 DTO의 원문 제외/마스킹·최소 필드와 인가를 함께 보강해야 한다.
 
-근거: [AgentRiskHistoryResponse.java](../backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/dto/AgentRiskHistoryResponse.java), 기존 verification.json. 실제 개인정보는 사용하지 않았다.
+근거: [AgentRiskHistoryResponse.java](../backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/dto/AgentRiskHistoryResponse.java), 기존 verification.json. 실제 개인정보는 사용하지 않았다.
 
 ### 6.3 P2 · RESOLVED → ACKNOWLEDGED 역행 허용
 
 React는 해결된 Incident의 두 버튼을 막지만, 이전 실제 익명 `PATCH /api/incidents/1/ack`는 RESOLVED를 ACKNOWLEDGED로 되돌렸다. 서버 허용 전이·잘못된 전이의 409·동시성 제어가 필요하다. 가상 데이터는 시험 후 RESOLVED로 복원했다.
 
-근거: [RiskIncident.java:101](../backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/entity/RiskIncident.java#L101). 이번 브라우저 버튼 보호 통과는 서버 전이 보호 통과가 아니다.
+근거: [RiskIncident.java:101](../backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/entity/RiskIncident.java#L101). 이번 브라우저 버튼 보호 통과는 서버 전이 보호 통과가 아니다.
 
 ### 6.4 P2 · 없는 Incident가 404 대신 500
 
 이전 실제 `PATCH /api/incidents/999999/ack`는 500, 잘못된 형식 `not-an-id`는 400이었다. 없는 레코드의 IllegalArgumentException을 404로 매핑해 대상 없음과 서버 장애를 구분해야 한다.
 
-근거: [RiskIncidentService.java:81](../backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/RiskIncidentService.java#L81). 이번 화면의 500 처리·재조회 구현이 서버 오류 계약 자체를 수정하지는 않는다.
+근거: [RiskIncidentService.java:81](../backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/RiskIncidentService.java#L81). 이번 화면의 500 처리·재조회 구현이 서버 오류 계약 자체를 수정하지는 않는다.
 
 ### 6.5 추가 관찰 · 응답 유실 시 같은 PATCH 두 번 도달
 

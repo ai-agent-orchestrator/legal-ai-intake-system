@@ -171,7 +171,7 @@ flowchart TB
 | External LLM boundary | 개인정보 선제 마스킹 후 전송하는 공통 입력 필터 없음. Fixed 키워드 검사 통과와 원문 비전송은 다른 조건 |
 | Logs / dashboards | 현재 응답 매핑을 근거로 모든 로그·대시보드의 개인정보 보호가 완료되었다고 판단할 수 없음 |
 
-Metric tag의 실제 이름은 [`AiMetricRecorder`](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/support/AiMetricRecorder.java)에서 확인한다. Micrometer endpoint와 Prometheus의 표기 변환은 C16 체크리스트를 따른다.
+Metric tag의 실제 이름은 [`AiMetricRecorder`](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/support/AiMetricRecorder.java)에서 확인한다. Micrometer endpoint와 Prometheus의 표기 변환은 C16 체크리스트를 따른다.
 
 ## 7. Verification checklist — API + code
 
@@ -193,12 +193,12 @@ Metric tag의 실제 이름은 [`AiMetricRecorder`](C:/myLectureWs/legal-ai-inta
 
 | Responsibility | Code |
 |---|---|
-| Fixed keywords / precedence | [LegalFixedGuardService](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/riskengine/LegalFixedGuardService.java) |
-| Session risk score | [LegalDynamicGuardService](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/riskengine/LegalDynamicGuardService.java) |
-| Regex / name helper | [PrivacyOutputGuardService](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/riskengine/PrivacyOutputGuardService.java) |
-| S01 orchestration | [AiService](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/AiService.java) |
-| S02 buffer / mask / delivery | [AiStreamingService](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/AiStreamingService.java) |
-| C03/C05/C09/C11 DTO mapping | [LegalIntakeRecordService](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/LegalIntakeRecordService.java) · [LegalIntakeResponse](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/dto/LegalIntakeResponse.java) · [ConsultationMemoResponse](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/dto/ConsultationMemoResponse.java) |
-| C04 checkedFacts | [MinimalLegalIntakeService](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/legal/MinimalLegalIntakeService.java) |
+| Fixed keywords / precedence | [LegalFixedGuardService](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/riskengine/LegalFixedGuardService.java) |
+| Session risk score | [LegalDynamicGuardService](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/riskengine/LegalDynamicGuardService.java) |
+| Regex / name helper | [PrivacyOutputGuardService](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/riskengine/PrivacyOutputGuardService.java) |
+| S01 orchestration | [AiService](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/AiService.java) |
+| S02 buffer / mask / delivery | [AiStreamingService](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/AiStreamingService.java) |
+| C03/C05/C09/C11 DTO mapping | [LegalIntakeRecordService](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/LegalIntakeRecordService.java) · [LegalIntakeResponse](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/dto/LegalIntakeResponse.java) · [ConsultationMemoResponse](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/dto/ConsultationMemoResponse.java) |
+| C04 checkedFacts | [MinimalLegalIntakeService](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/legal/MinimalLegalIntakeService.java) |
 
 Mermaid source: [Overview](02B3_PRIVACY_FLOW.mmd) · [Input](02B3_PRIVACY_INPUT_FLOW.mmd) · [SSE](02B3_PRIVACY_SSE_FLOW.mmd). [2026-10-16 기록](../DAY4_PRIVACY_USAGE_2026-10-16.md)은 당시 작업 기록이며, 현행 비용 정산 경계는 이 문서와 03 Cost Control을 기준으로 읽는다.

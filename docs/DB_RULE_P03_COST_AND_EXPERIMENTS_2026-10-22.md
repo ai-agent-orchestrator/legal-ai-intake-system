@@ -158,7 +158,7 @@ USD = (전체 입력 토큰 × 2 + 전체 출력 토큰 × 10) / 1,000,000
 
 ## 근거
 
-- [초기 분류·등록 소스](../backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/LegalIntakeRecordService.java), [검색 LLM·허용 조건 소스](../backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/search/SearchLlmService.java), [검색 실행기](../backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/search/SearchExecutionService.java).
-- [두 검색 병합 소스](../backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/search/MixedPublicWebSearchClient.java), [현재 소스 설정](../backend/guardrail-ready-policy-checker/src/main/resources/application.properties), [NeMo 실행 모델](../nemo-colang/config.yml).
+- [초기 분류·등록 소스](../backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/LegalIntakeRecordService.java), [검색 LLM·허용 조건 소스](../backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/search/SearchLlmService.java), [검색 실행기](../backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/search/SearchExecutionService.java).
+- [두 검색 병합 소스](../backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/search/MixedPublicWebSearchClient.java), [현재 소스 설정](../backend/guardrail-ready-policy-checker/src/main/resources/application.properties), [NeMo 실행 모델](../nemo-colang/config.yml).
 - [공식 6.1 모델·Standard 요금](https://developers.openai.com/api/docs/models/gpt-6.1-sol), [공식 토큰 계산 설명](https://developers.openai.com/api/docs/guides/token-counting).
 - [첫 호출 전 R01~R10](LLM_PAID_CALL_PRECHECK_2026-10-22.md), [기존 단가/예산/한도 변경 이력](LLM_PRICING_AND_BUDGET_REVIEW.md), [P03 검색 구현·검수](P03_EXTERNAL_SEARCH_REVIEW.md).

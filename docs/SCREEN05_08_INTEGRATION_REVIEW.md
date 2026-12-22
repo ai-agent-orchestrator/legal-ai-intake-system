@@ -94,7 +94,7 @@
 
 이는 현재 개발용 정책과 일치한다. **변호사 메뉴·역할 라벨은 인가 수단이 아니다.** 서버 계정은 현재 USER/ADMIN이며 LAWYER 권한 모델이나 변호사 전용 문의 배정 정책은 없다. 운영용 조회·변경 권한 정책을 정한 뒤 SecurityConfig와 서비스의 소유권·담당자 검사를 적용해야 한다. 이번 검수에서 임의로 접근 정책을 바꾸지는 않았다.
 
-코드 근거: [SecurityConfig.java:78](/C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/config/SecurityConfig.java:78). 직접 HTTP 근거: [인증·검증 기록](/C:/myLectureWs/legal-ai-intake-security-server/output/intake-05-08-recheck/auth-and-validation.json).
+코드 근거: [SecurityConfig.java:78](/C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/config/SecurityConfig.java:78). 직접 HTTP 근거: [인증·검증 기록](/C:/myLectureWs/legal-ai-intake-security-server/output/intake-05-08-recheck/auth-and-validation.json).
 
 P02/P03/P05는 별도로 소유권 검사한다. 비회원으로 생성한 문의는 나중에 일반 사용자로 로그인해도 자동으로 소유자가 되지 않으며, 현재 관리자만 해당 보호 기능을 사용할 수 있다.
 
@@ -104,7 +104,7 @@ React는 위험 URL·사용자정보 포함 URL·비양수 순서를 차단하�
 
 서버에도 HTTP(S)·사용자정보 없는 URI·양의 표시 순서를 검증해야 한다. 화면을 거치지 않는 호출에서도 자료 품질과 안전한 링크 정책이 일치해야 하기 때문이다. 이번 작업은 검수이며 이 서버 계약 변경은 남겨 두었다.
 
-코드 근거: [SearchResultSnapshotRequest.java:15](/C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/dto/SearchResultSnapshotRequest.java:15).
+코드 근거: [SearchResultSnapshotRequest.java:15](/C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/dto/SearchResultSnapshotRequest.java:15).
 
 ### 실제 외부 검색 확인 대기
 

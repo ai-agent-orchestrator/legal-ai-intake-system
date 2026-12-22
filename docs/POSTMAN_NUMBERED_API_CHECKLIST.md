@@ -15,7 +15,7 @@ For every run, attach the shared evidence record: API ID + case, request/respons
 ### C01 — Login
 
 - API: `POST /api/auth/login`
-- Code: [AuthController.login()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/security/AuthController.java:26)
+- Code: [AuthController.login()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/security/AuthController.java:26)
 - Auth: Public in current applicationSecurity
 - Cost / tokens: No token accounting
 - Setup: Use the configured development account; save userToken/adminToken separately.
@@ -28,7 +28,7 @@ For every run, attach the shared evidence record: API ID + case, request/respons
 ### P01 — Current user
 
 - API: `GET /api/me`
-- Code: [CurrentUserController.me()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/security/CurrentUserController.java:9)
+- Code: [CurrentUserController.me()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/security/CurrentUserController.java:9)
 - Auth: JWT
 - Cost / tokens: No token accounting
 - Setup: Use the C01 JWT.
@@ -43,7 +43,7 @@ For every run, attach the shared evidence record: API ID + case, request/respons
 ### C02 — Classification preview
 
 - API: `POST /api/intakes/classify-preview`
-- Code: [LegalIntakeClassificationController.preview()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalIntakeClassificationController.java:21) → `LegalIntakeRecordService.classifyPreview()`
+- Code: [LegalIntakeClassificationController.preview()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalIntakeClassificationController.java:21) → `LegalIntakeRecordService.classifyPreview()`
 - Auth: Public in current applicationSecurity
 - Cost / tokens: No token accounting
 - Setup: Send coreStatement; caseType is optional.
@@ -56,7 +56,7 @@ For every run, attach the shared evidence record: API ID + case, request/respons
 ### C04 — Minimal rule-based guidance
 
 - API: `POST /api/legal-intake/minimal`
-- Code: [MinimalLegalIntakeController.analyze()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/legal/MinimalLegalIntakeController.java:19)
+- Code: [MinimalLegalIntakeController.analyze()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/legal/MinimalLegalIntakeController.java:19)
 - Auth: Public in current applicationSecurity
 - Cost / tokens: No token accounting
 - Setup: Use MinimalLegalIntakeRequest from the existing collection/spec.
@@ -69,7 +69,7 @@ For every run, attach the shared evidence record: API ID + case, request/respons
 ### C03 — Create intake
 
 - API: `POST /api/intakes`
-- Code: [LegalIntakeRecordController.create()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalIntakeRecordController.java:32) → `LegalIntakeRecordService.create()`
+- Code: [LegalIntakeRecordController.create()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalIntakeRecordController.java:32) → `LegalIntakeRecordService.create()`
 - Auth: Public; JWT optional and recommended for owner fixtures
 - Cost / tokens: No token accounting
 - Setup: Attach userToken and a unique sessionId when preparing owner-scoped P02/P04/P05 fixtures.
@@ -84,7 +84,7 @@ For every run, attach the shared evidence record: API ID + case, request/respons
 ### C05 — Intake detail
 
 - API: `GET /api/intakes/{id}`
-- Code: [LegalIntakeRecordController.findById()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalIntakeRecordController.java:43) → `LegalIntakeRecordService.findById()`
+- Code: [LegalIntakeRecordController.findById()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalIntakeRecordController.java:43) → `LegalIntakeRecordService.findById()`
 - Auth: Public in current applicationSecurity
 - Cost / tokens: No token accounting
 - Setup: Use intakeId from C03; prepare one memo and one uploaded file for enriched readback.
@@ -97,7 +97,7 @@ For every run, attach the shared evidence record: API ID + case, request/respons
 ### C09 — Recent intakes
 
 - API: `GET /api/intakes`
-- Code: [LegalIntakeRecordController.findRecent()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalIntakeRecordController.java:38) → `LegalIntakeRecordService.findRecent()`
+- Code: [LegalIntakeRecordController.findRecent()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalIntakeRecordController.java:38) → `LegalIntakeRecordService.findRecent()`
 - Auth: Public in current applicationSecurity
 - Cost / tokens: No token accounting
 - Setup: Create multiple distinct C03 fixtures.
@@ -110,7 +110,7 @@ For every run, attach the shared evidence record: API ID + case, request/respons
 ### C10 — Intake status transition
 
 - API: `PATCH /api/intakes/{id}/status`
-- Code: [LegalIntakeStatusController.update()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalIntakeStatusController.java:22) → `LegalIntakeRecordService.updateStatus()`
+- Code: [LegalIntakeStatusController.update()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalIntakeStatusController.java:22) → `LegalIntakeRecordService.updateStatus()`
 - Auth: Public in current applicationSecurity
 - Cost / tokens: No token accounting
 - Setup: Use separate intakes for transition, no-op and CLOSED cases.
@@ -124,7 +124,7 @@ For every run, attach the shared evidence record: API ID + case, request/respons
 ### C11 — Create consultation memo
 
 - API: `POST /api/intakes/{id}/memo`
-- Code: [ConsultationMemoController.create()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/ConsultationMemoController.java:24) → `LegalIntakeRecordService.createMemo()`
+- Code: [ConsultationMemoController.create()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/ConsultationMemoController.java:24) → `LegalIntakeRecordService.createMemo()`
 - Auth: Public in current applicationSecurity
 - Cost / tokens: No token accounting
 - Setup: Use an intakeId and content containing controlled sample PII; valid followUpItems only.
@@ -139,7 +139,7 @@ For every run, attach the shared evidence record: API ID + case, request/respons
 ### C06 — Create search-request record
 
 - API: `POST /api/intakes/{intakeId}/search-requests`
-- Code: [LegalIntakeRecordController.createSearchRequest()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalIntakeRecordController.java:48) → `LegalIntakeRecordService.createSearchRequest()`
+- Code: [LegalIntakeRecordController.createSearchRequest()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalIntakeRecordController.java:48) → `LegalIntakeRecordService.createSearchRequest()`
 - Auth: Public in current applicationSecurity
 - Cost / tokens: No token accounting
 - Setup: Use an existing intakeId; send a JSON object, including {} for defaults.
@@ -153,7 +153,7 @@ For every run, attach the shared evidence record: API ID + case, request/respons
 ### C07 — Search-request detail
 
 - API: `GET /api/intakes/search-requests/{searchRequestId}`
-- Code: [LegalIntakeRecordController.findSearchRequest()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalIntakeRecordController.java:55) → `LegalIntakeRecordService.findSearchRequest()`
+- Code: [LegalIntakeRecordController.findSearchRequest()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalIntakeRecordController.java:55) → `LegalIntakeRecordService.findSearchRequest()`
 - Auth: Public in current applicationSecurity
 - Cost / tokens: No token accounting
 - Setup: Use searchRequestId from C06; add fixtures with C08.
@@ -166,7 +166,7 @@ For every run, attach the shared evidence record: API ID + case, request/respons
 ### C08 — Append result snapshot
 
 - API: `POST /api/intakes/search-requests/{searchRequestId}/results`
-- Code: [LegalIntakeRecordController.addSearchResult()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalIntakeRecordController.java:60) → `LegalIntakeRecordService.addSearchResult()`
+- Code: [LegalIntakeRecordController.addSearchResult()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalIntakeRecordController.java:60) → `LegalIntakeRecordService.addSearchResult()`
 - Auth: Public in current applicationSecurity
 - Cost / tokens: No token accounting
 - Setup: Use an existing searchRequestId; provide sourceType, title, url and optional summary/order.
@@ -180,7 +180,7 @@ For every run, attach the shared evidence record: API ID + case, request/respons
 ### P02 — Intake search history
 
 - API: `GET /api/intakes/{intakeId}/search-requests`
-- Code: [IntakeSearchHistoryController.history()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/IntakeSearchHistoryController.java:23) → `LegalIntakeRecordService.findSearchRequests()`
+- Code: [IntakeSearchHistoryController.history()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/IntakeSearchHistoryController.java:23) → `LegalIntakeRecordService.findSearchRequests()`
 - Auth: JWT + owner/ADMIN
 - Cost / tokens: No token accounting
 - Setup: JWT-owned intake and C06/C08 records; also prepare another user's/anonymous intake.
@@ -196,7 +196,7 @@ For every run, attach the shared evidence record: API ID + case, request/respons
 ### P04 — Upload actual file
 
 - API: `POST /api/intakes/{intakeId}/documents`
-- Code: [IntakeDocumentController.upload()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/IntakeDocumentController.java:23) → `IntakeDocumentService.upload()`
+- Code: [IntakeDocumentController.upload()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/IntakeDocumentController.java:23) → `IntakeDocumentService.upload()`
 - Auth: JWT + owner/ADMIN
 - Cost / tokens: No token accounting
 - Setup: JWT-owned intake; multipart/form-data field file; use controlled PDF/PNG/JPEG/UTF-8 TXT fixtures.
@@ -210,7 +210,7 @@ For every run, attach the shared evidence record: API ID + case, request/respons
 ### P05 — Download uploaded file
 
 - API: `GET /api/intakes/{intakeId}/documents/{documentId}/download`
-- Code: [IntakeDocumentController.download()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/IntakeDocumentController.java:31) → `IntakeDocumentService.download()`
+- Code: [IntakeDocumentController.download()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/IntakeDocumentController.java:31) → `IntakeDocumentService.download()`
 - Auth: JWT + owner/ADMIN
 - Cost / tokens: No token accounting
 - Setup: Use an actual P04 documentId associated with the accessible intake.
@@ -224,7 +224,7 @@ For every run, attach the shared evidence record: API ID + case, request/respons
 ### P06 — Record behavior event
 
 - API: `POST /api/intake-events`
-- Code: [IntakeEventController.record()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/IntakeEventController.java:17) → `IntakeEventService.record()`
+- Code: [IntakeEventController.record()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/IntakeEventController.java:17) → `IntakeEventService.record()`
 - Auth: Public in current applicationSecurity
 - Cost / tokens: No token accounting
 - Setup: Unique eventId/sessionId; use an existing intake for intake-linked events.
@@ -241,7 +241,7 @@ For every run, attach the shared evidence record: API ID + case, request/respons
 ### S01 — Synchronous AI Chat
 
 - API: `POST /api/ai/chat`
-- Code: [AiController.chat()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/AiController.java:27) → `AiService.chat()`
+- Code: [AiController.chat()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/AiController.java:27) → `AiService.chat()`
 - Auth: JWT
 - Cost / tokens: ai.cost.* USD: input_guardrail + answer + output_guardrail
 - Setup: JWT; fresh sessionId; message within the current cost length limit; controllable NeMo/LLM adapters for branch tests.
@@ -256,7 +256,7 @@ For every run, attach the shared evidence record: API ID + case, request/respons
 ### S02 — Buffered SSE AI Chat
 
 - API: `POST /api/ai/chat/stream`
-- Code: [AiController.chatStream()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/AiController.java:32) → `AiStreamingService.stream()`
+- Code: [AiController.chatStream()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/AiController.java:32) → `AiStreamingService.stream()`
 - Auth: JWT
 - Cost / tokens: ai.cost.* USD: input_guardrail + answer + output_guardrail
 - Setup: Same preparation as S01; use Postman's SSE display or raw stream capture.
@@ -271,7 +271,7 @@ For every run, attach the shared evidence record: API ID + case, request/respons
 ### S03 — Standalone input Guardrail
 
 - API: `POST /api/legal/guardrail/input`
-- Code: [LegalGuardrailController.checkInput()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalGuardrailController.java:25) → `CostedGuardrailService.checkInput()`
+- Code: [LegalGuardrailController.checkInput()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalGuardrailController.java:25) → `CostedGuardrailService.checkInput()`
 - Auth: JWT
 - Cost / tokens: ai.cost.* USD: input_guardrail
 - Setup: JWT; message and optional sessionId; controllable NeMo input adapter for response/usage variants.
@@ -286,7 +286,7 @@ For every run, attach the shared evidence record: API ID + case, request/respons
 ### S04 — Standalone output Guardrail
 
 - API: `POST /api/legal/guardrail/output`
-- Code: [LegalOutputGuardrailController.checkOutput()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalOutputGuardrailController.java:25) → `CostedGuardrailService.checkOutput()`
+- Code: [LegalOutputGuardrailController.checkOutput()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalOutputGuardrailController.java:25) → `CostedGuardrailService.checkOutput()`
 - Auth: JWT
 - Cost / tokens: ai.cost.* USD: output_guardrail
 - Setup: JWT; response and optional sessionId; controllable output adapter.
@@ -301,7 +301,7 @@ For every run, attach the shared evidence record: API ID + case, request/respons
 ### S05 — Synchronous Agent risk analysis
 
 - API: `POST /api/agent/risk/analyze`
-- Code: [AgentRiskDecisionController.analyze()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/AgentRiskDecisionController.java:21) → `AgentRiskDecisionService.analyze()`
+- Code: [AgentRiskDecisionController.analyze()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/AgentRiskDecisionController.java:21) → `AgentRiskDecisionService.analyze()`
 - Auth: Public in current applicationSecurity
 - Cost / tokens: agent.cost.tokens: simulated; no USD deduction
 - Setup: Use AgentRiskAnalyzeRequest; choose explicit flags rather than ambiguous keywords.
@@ -318,7 +318,7 @@ For every run, attach the shared evidence record: API ID + case, request/respons
 ### R01 — Procedure list
 
 - API: `GET /api/legal/procedures`
-- Code: [LegalProcedureController.procedures()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalProcedureController.java:39) → `LegalProcedureService.findProcedures()`
+- Code: [LegalProcedureController.procedures()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalProcedureController.java:39) → `LegalProcedureService.findProcedures()`
 - Auth: Public in current applicationSecurity
 - Cost / tokens: No token accounting
 - Setup: Load the configured Reference seed data; use a supported domain enum from code.
@@ -331,7 +331,7 @@ For every run, attach the shared evidence record: API ID + case, request/respons
 ### R02 — Procedure detail
 
 - API: `GET /api/legal/procedures/{code}`
-- Code: [LegalProcedureController.procedureDetail()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalProcedureController.java:57) → `LegalProcedureService.findProcedureDetail()`
+- Code: [LegalProcedureController.procedureDetail()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalProcedureController.java:57) → `LegalProcedureService.findProcedureDetail()`
 - Auth: Public in current applicationSecurity
 - Cost / tokens: No token accounting
 - Setup: Use a procedureCode returned by R01.
@@ -344,7 +344,7 @@ For every run, attach the shared evidence record: API ID + case, request/respons
 ### R03 — Procedure steps
 
 - API: `GET /api/legal/procedures/{code}/steps`
-- Code: [LegalProcedureController.procedureSteps()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalProcedureController.java:73) → `LegalProcedureService.findProcedureSteps()`
+- Code: [LegalProcedureController.procedureSteps()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalProcedureController.java:73) → `LegalProcedureService.findProcedureSteps()`
 - Auth: Public in current applicationSecurity
 - Cost / tokens: No token accounting
 - Setup: Use procedureCode; an existing procedure with no steps requires a controlled fixture.
@@ -357,7 +357,7 @@ For every run, attach the shared evidence record: API ID + case, request/respons
 ### R04 — Form list
 
 - API: `GET /api/legal/forms`
-- Code: [LegalProcedureController.forms()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalProcedureController.java:85) → `LegalProcedureService.findForms()`
+- Code: [LegalProcedureController.forms()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalProcedureController.java:85) → `LegalProcedureService.findForms()`
 - Auth: Public in current applicationSecurity
 - Cost / tokens: No token accounting
 - Setup: Use a procedure from R01 when testing the procedure query parameter.
@@ -370,7 +370,7 @@ For every run, attach the shared evidence record: API ID + case, request/respons
 ### R05 — Form detail
 
 - API: `GET /api/legal/forms/{formCode}`
-- Code: [LegalProcedureController.form()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalProcedureController.java:99) → `LegalProcedureService.findForm()`
+- Code: [LegalProcedureController.form()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalProcedureController.java:99) → `LegalProcedureService.findForm()`
 - Auth: Public in current applicationSecurity
 - Cost / tokens: No token accounting
 - Setup: Use formCode from R04.
@@ -383,7 +383,7 @@ For every run, attach the shared evidence record: API ID + case, request/respons
 ### R06 — Fixed supplementary-investigation checklist
 
 - API: `GET /api/legal/criminal/checklist/supplementary-investigation`
-- Code: [LegalProcedureController.supplementaryInvestigationChecklist()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalProcedureController.java:110) → `LegalProcedureService.supplementaryInvestigationChecklist()`
+- Code: [LegalProcedureController.supplementaryInvestigationChecklist()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalProcedureController.java:110) → `LegalProcedureService.supplementaryInvestigationChecklist()`
 - Auth: Public in current applicationSecurity
 - Cost / tokens: No token accounting
 - Setup: No body or database fixture required.
@@ -397,7 +397,7 @@ For every run, attach the shared evidence record: API ID + case, request/respons
 ### C12 — Agent operations dashboard
 
 - API: `GET /api/admin/dashboard/summary`
-- Code: [AdminDashboardController.summary()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/AdminDashboardController.java:22) → `AdminDashboardService.summary()`
+- Code: [AdminDashboardController.summary()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/AdminDashboardController.java:22) → `AdminDashboardService.summary()`
 - Auth: Public in current applicationSecurity
 - Cost / tokens: No token accounting
 - Setup: Capture baseline; run S05 or an Agent Job and create/update an Incident.
@@ -411,7 +411,7 @@ For every run, attach the shared evidence record: API ID + case, request/respons
 ### C13 — Marketing funnel read model
 
 - API: `GET /api/admin/dashboard/marketing-funnel`
-- Code: [MarketingDashboardController.funnel()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/MarketingDashboardController.java:18) → `MarketingDashboardService.funnel()`
+- Code: [MarketingDashboardController.funnel()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/MarketingDashboardController.java:18) → `MarketingDashboardService.funnel()`
 - Auth: Public in current applicationSecurity
 - Cost / tokens: No token accounting
 - Setup: Prepare C03/C06/C10 and P06 fixtures with distinct eventId values.
@@ -425,7 +425,7 @@ For every run, attach the shared evidence record: API ID + case, request/respons
 ### C14 — Recent security events
 
 - API: `GET /api/admin/dashboard/security-events`
-- Code: [AdminDashboardController.securityEvents()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/AdminDashboardController.java:27) → `AdminDashboardService.recentSecurityEvents()`
+- Code: [AdminDashboardController.securityEvents()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/AdminDashboardController.java:27) → `AdminDashboardService.recentSecurityEvents()`
 - Auth: Public in current applicationSecurity
 - Cost / tokens: No token accounting
 - Setup: Prepare an application authentication/authorization failure using an existing protected route.
@@ -438,7 +438,7 @@ For every run, attach the shared evidence record: API ID + case, request/respons
 ### C15 — Agent risk summary
 
 - API: `GET /api/agent/risk/summary`
-- Code: [AgentRiskHistoryController.summary()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/AgentRiskHistoryController.java:29) → `AgentRiskHistoryQueryService.summarize()`
+- Code: [AgentRiskHistoryController.summary()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/AgentRiskHistoryController.java:29) → `AgentRiskHistoryQueryService.summarize()`
 - Auth: Public in current applicationSecurity
 - Cost / tokens: No token accounting
 - Setup: Create known S05 SAFE and high-risk fixtures; note baseline counts.
@@ -466,7 +466,7 @@ For every run, attach the shared evidence record: API ID + case, request/respons
 ### C17 — Agent risk history
 
 - API: `GET /api/agent/risk/history`
-- Code: [AgentRiskHistoryController.history()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/AgentRiskHistoryController.java:23) → `AgentRiskHistoryQueryService.findRecent()`
+- Code: [AgentRiskHistoryController.history()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/AgentRiskHistoryController.java:23) → `AgentRiskHistoryQueryService.findRecent()`
 - Auth: Public in current applicationSecurity
 - Cost / tokens: No token accounting
 - Setup: Use S05/Job records with different decisions and risk levels.
@@ -480,7 +480,7 @@ For every run, attach the shared evidence record: API ID + case, request/respons
 ### C18 — Recent Incidents
 
 - API: `GET /api/incidents`
-- Code: [RiskIncidentController.findRecent()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/RiskIncidentController.java:23) → `RiskIncidentService.findRecent()`
+- Code: [RiskIncidentController.findRecent()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/RiskIncidentController.java:23) → `RiskIncidentService.findRecent()`
 - Auth: Public in current applicationSecurity
 - Cost / tokens: No token accounting
 - Setup: S05 with policyViolation=true, externalApiCall=true, retryCount=2 creates a suitable high-risk fixture.
@@ -493,7 +493,7 @@ For every run, attach the shared evidence record: API ID + case, request/respons
 ### C19 — Acknowledge Incident
 
 - API: `PATCH /api/incidents/{incidentId}/ack`
-- Code: [RiskIncidentController.acknowledge()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/RiskIncidentController.java:28) → `RiskIncidentService.acknowledge()`
+- Code: [RiskIncidentController.acknowledge()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/RiskIncidentController.java:28) → `RiskIncidentService.acknowledge()`
 - Auth: Public in current applicationSecurity
 - Cost / tokens: No token accounting
 - Setup: Use incidentId from C18; prepare OPEN, ACKNOWLEDGED and RESOLVED fixtures.
@@ -507,7 +507,7 @@ For every run, attach the shared evidence record: API ID + case, request/respons
 ### C20 — Resolve Incident
 
 - API: `PATCH /api/incidents/{incidentId}/resolve`
-- Code: [RiskIncidentController.resolve()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/RiskIncidentController.java:33) → `RiskIncidentService.resolve()`
+- Code: [RiskIncidentController.resolve()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/RiskIncidentController.java:33) → `RiskIncidentService.resolve()`
 - Auth: Public in current applicationSecurity
 - Cost / tokens: No token accounting
 - Setup: Use OPEN/ACKNOWLEDGED/RESOLVED fixtures from C18.

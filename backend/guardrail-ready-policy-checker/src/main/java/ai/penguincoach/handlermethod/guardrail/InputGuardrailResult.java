@@ -1,0 +1,16 @@
+package ai.penguincoach.handlermethod.guardrail;
+
+public record InputGuardrailResult(
+        String status,
+        String content,
+        String rail,
+        GuardrailUsage usage
+) {
+    public InputGuardrailResult(String status, String content, String rail) {
+        this(status, content, rail, null);
+    }
+
+    public boolean allowed() {
+        return "PASSED".equals(status) || "MODIFIED".equals(status);
+    }
+}

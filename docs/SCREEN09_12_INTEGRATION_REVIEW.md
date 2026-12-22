@@ -91,7 +91,7 @@ INC-00001 / RH-00002는 화면 표시이며 API ID가 아님
 
 익명으로 C12/C13/C14/C15/C17/C18 조회와 C19/C20 변경이 성공했다. USER JWT로도 C12가200이었다. C16만 익명401·USER Basic403·ADMIN JWT401·ADMIN Basic200을 구분했다. 메뉴의 ‘관리자’ 표시나 `/api/admin` 경로는 서버 권한 검사가 아니다.
 
-근거: [SecurityConfig.java:78](/C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/config/SecurityConfig.java:78), [실제 호출 기록](../output/operator-09-12-api-review/verification.json).
+근거: [SecurityConfig.java:78](/C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/config/SecurityConfig.java:78), [실제 호출 기록](../output/operator-09-12-api-review/verification.json).
 
 운영 배포 전8개 업무 API의 관리자 인가를 적용하고 프런트에도 해당 인증 세션·헤더 전달을 연결해야 한다. 현재 프런트 요청을 그대로 두고 서버만 인증 필수로 바꾸면 조회가401이 되므로 함께 정리해야 한다. 이번 검수에서 정책을 임의 변경하지 않았다.
 
@@ -99,19 +99,19 @@ INC-00001 / RH-00002는 화면 표시이며 API ID가 아님
 
 가상 입력 `SYNTHETIC_PRIVATE_MARKER_010-1234-5678`을 넣은 뒤 익명 C17 HIGH 조회에서 같은 원문 문자열이 반환되는 것을 확인했다. 실제 개인정보를 사용하지 않았다. 화면에 안 보이더라도 네트워크 응답으로 읽을 수 있다.
 
-근거: [AgentRiskHistoryResponse.java:26](/C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/dto/AgentRiskHistoryResponse.java:26). 운영자 DTO의 원문 제외/마스킹·최소 필드 정책과 인가를 함께 보강해야 한다.
+근거: [AgentRiskHistoryResponse.java:26](/C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/dto/AgentRiskHistoryResponse.java:26). 운영자 DTO의 원문 제외/마스킹·최소 필드 정책과 인가를 함께 보강해야 한다.
 
 ### P2 · 해결된 Incident가 확인됨으로 역행
 
 React는 RESOLVED의 ack/resolve 버튼을 막는다. 그러나 **익명 `PATCH /api/incidents/1/ack`가 이미 RESOLVED인 레코드를200·ACKNOWLEDGED로 되돌렸다.** 기존 문서의 서버 보강 필요 사항을 실제로 재현한 결과다. 가상 레코드는 확인 후 RESOLVED로 복원했다.
 
-근거: [RiskIncident.java:101](/C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/entity/RiskIncident.java:101). 서버의 허용 상태 전이·잘못된 전이409·동시성 제어가 필요하다. 이번에는 동시 요청 레이스를 별도로 부하 시험하지 않았다.
+근거: [RiskIncident.java:101](/C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/entity/RiskIncident.java:101). 서버의 허용 상태 전이·잘못된 전이409·동시성 제어가 필요하다. 이번에는 동시 요청 레이스를 별도로 부하 시험하지 않았다.
 
 ### P2 · 없는 Incident ID가404 대신500
 
 실제 `PATCH /api/incidents/999999/ack`는500이었다. 형식이 잘못된 `not-an-id`는400이었다. 없는 레코드의 `IllegalArgumentException`이404로 매핑되지 않아 클라이언트가 ‘대상 없음’과 서버 장애를 구분할 수 없다.
 
-근거: [RiskIncidentService.java:81](/C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/RiskIncidentService.java:81). 없는 ID는404로 응답하고 기존 레코드는 변경하지 않는 계약이 필요하다.
+근거: [RiskIncidentService.java:81](/C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/RiskIncidentService.java:81). 없는 ID는404로 응답하고 기존 레코드는 변경하지 않는 계약이 필요하다.
 
 ## 5. 실행 증거·범위
 

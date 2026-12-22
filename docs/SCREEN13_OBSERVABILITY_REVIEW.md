@@ -66,7 +66,7 @@ flowchart LR
 
 - [기존 Prometheus 재사용·실행 방법](../monitoring/README.md), [확정 디자인 방향](prompts/13_OBSERVABILITY_DRAFT_DIRECTION.md)
 - [React](../frontend/legal-procedure-viewer/src/operator/ObservabilityApproved.jsx), [차트](../frontend/legal-procedure-viewer/src/operator/PatternTimeSeries.jsx), [모의 자료](../frontend/legal-procedure-viewer/src/operator/observabilityMock.js)
-- [신규 Actuator 읽기 API](../backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/observability/GuardTimeSeriesEndpoint.java), [범위 조회 서비스](../backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/observability/PrometheusTimeSeriesService.java)
+- [신규 Actuator 읽기 API](../backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/observability/GuardTimeSeriesEndpoint.java), [범위 조회 서비스](../backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/observability/PrometheusTimeSeriesService.java)
 - [모의 브라우저 결과](../output/obs13-prometheus/browser-mock-verification.json), [실제 Prometheus 통합 결과](../output/obs13-prometheus/live-verification.json), [실제 수집 화면](../output/obs13-prometheus/screen13-real-prometheus.png), [모의 모바일](../output/obs13-prometheus/screen13-preview-390.png)
 
 공식 계약: [Prometheus range query](https://prometheus.io/docs/prometheus/latest/querying/api/#range-queries). 이전 승인 시안·C17 막대 검수 자료는 output에 보존하며 최신 실제 시계열 증거와 구분한다.

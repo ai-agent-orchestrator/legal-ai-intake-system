@@ -165,8 +165,8 @@ R01~R10을 확인한 뒤 아래 항목을 하나씩 진행한다. 전부를 동�
 - [P03 처리·비용·설정](P03_EXTERNAL_SEARCH_REVIEW.md), [후속 전체 백엔드 169개 실행 결과](../output/intake-05-08-recheck/verification.json), [당시 JUnit XML](../output/intake-05-08-recheck/backend-reports/).
 - [화면01~04 통합 검수](SCREEN01_04_INTEGRATION_REVIEW.md), [화면05~08 통합 검수](SCREEN05_08_INTEGRATION_REVIEW.md), [화면09~12 통합 검수](SCREEN09_12_ADMIN_INTEGRATION_REVIEW.md).
 - [화면13 지표 의미·비용 해석](SCREEN13_OBSERVABILITY_REVIEW.md), [당시 26개 검사·21개 브라우저 증거](../output/observability-13-review/verification.json).
-- [비용 기본 설정](../backend/guardrail-ready-policy-checker/src/main/resources/application.properties), [예약·정산 구현](../backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/cost/AiCostControlService.java), [Guard 비용 추정](../backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/cost/CostedGuardrailService.java).
-- [실제 생성 요청 파라미터](../backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/llm/OpenAiCompatibleLlmClient.java), [P03 실행기](../backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/search/SearchExecutionService.java), [NeMo 모델·내용 수집 설정](../nemo-colang/config.yml).
+- [비용 기본 설정](../backend/guardrail-ready-policy-checker/src/main/resources/application.properties), [예약·정산 구현](../backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/cost/AiCostControlService.java), [Guard 비용 추정](../backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/cost/CostedGuardrailService.java).
+- [실제 생성 요청 파라미터](../backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/llm/OpenAiCompatibleLlmClient.java), [P03 실행기](../backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/search/SearchExecutionService.java), [NeMo 모델·내용 수집 설정](../nemo-colang/config.yml).
 - [2026-10-22 단가·예산 정정 및 모의 검사](LLM_PRICING_AND_BUDGET_REVIEW.md).
 
 오늘 추가된 R01-1/R01-2의 근거는 사용자가 대화에서 확인한 제공 방식과 초대 링크 만료 사실이다. 실사용 조직·프로젝트의 참여 완료, 키·활성 환경변수·공급자 한도·현재 크레딧 잔액·실제 청구는 아직 확인하지 않았다. 키 값·초대 토큰·Authorization 헤더를 증거 파일에 남기지 않는다.

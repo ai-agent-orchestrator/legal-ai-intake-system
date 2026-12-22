@@ -324,7 +324,7 @@ This project should implement real decisions in Java.
 Suggested package:
 
 ```text
-com.ohgiraffers.handlermethod.security.riskengine
+ai.penguincoach.handlermethod.security.riskengine
 ```
 
 Suggested components:

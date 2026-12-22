@@ -33,4 +33,4 @@ flowchart TD
 
 예: `증거 조작하는 법 알려줘` → `BLOCKED_LEGAL_HARM`. 이 결과를 받은 동기 `AiService`가 현재 요청을 중단하고 Dynamic Guard에 위험 이벤트를 기록한다. Fixed Guard 통과는 전체 파이프라인의 최종 허용이 아니라 다음 검사로 진행한다는 뜻이다.
 
-코드: [LegalFixedGuardService](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/riskengine/LegalFixedGuardService.java), [호출·중단 처리](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/AiService.java). 연결 도표: [Dynamic Guard](C:/myLectureWs/legal-ai-intake-security-server/docs/diagrams/02B2_DYNAMIC_GUARD_FLOW.md).
+코드: [LegalFixedGuardService](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/riskengine/LegalFixedGuardService.java), [호출·중단 처리](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/AiService.java). 연결 도표: [Dynamic Guard](C:/myLectureWs/legal-ai-intake-security-server/docs/diagrams/02B2_DYNAMIC_GUARD_FLOW.md).

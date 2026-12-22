@@ -62,7 +62,7 @@ README의 `Boards And Dashboards`에는 상담 준비 완료율·중도 이탈�
 
 - `README.md`: Boards And Dashboards, Dashboard Enhancement.
 - `frontend/legal-procedure-viewer/src/operator/MarketingPage.jsx`: 집계와 분포 표시, 전환율·이탈률 미측정 안내.
-- `backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/MarketingDashboardService.java`: 전체 건수와 현재 상태 집계, `false` 반환.
+- `backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/MarketingDashboardService.java`: 전체 건수와 현재 상태 집계, `false` 반환.
 - 같은 모듈의 `dto/MarketingFunnelResponse.java`: 전환율·상담 결과 필드 없음.
 - 같은 모듈의 `legal/IntakeEventType.java`: VISIT, INTAKE_STARTED, SUMMARY_VIEWED만 존재.
 - 같은 모듈의 `legal/IntakeStatus.java`: SUBMITTED, REVIEWED, NEED_MORE_INFO, CONSULTATION_READY, CLOSED만 존재.

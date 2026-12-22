@@ -36,7 +36,7 @@ JWT는 API 서버 주소별 화면 메모리에만 보관한다. localStorage/se
 - [x] C16 Basic과 JWT 분리, 만료 토큰, preflight는 서버 통합 검사로 확인했다. 브라우저의 만료 복구는401 응답 주입 검사이며 실제 만료 시간을 기다린 검사가 아니다.
 - [x] 유료 LLM/검색/Guard 호출0회. 검수 서버는18098·격리 H2·빈 키·폐쇄 루프백 공급자·검색 비활성으로 실행하고 검수 후 종료했다.
 
-검사 코드: [서버](../backend/guardrail-ready-policy-checker/src/test/java/com/ohgiraffers/handlermethod/api/OperatorAuthorizationIntegrationTest.java), [API 인증](../frontend/legal-procedure-viewer/scripts/operator-auth.test.mjs), [React 로그인](../frontend/legal-procedure-viewer/scripts/operator-auth-components.test.mjs). 로컬 증거는 `output/operator-admin-auth/`의 browser-verification.json, verification.json, admin-audit.png, login-mobile.png에 보관한다(Git 제외).
+검사 코드: [서버](../backend/guardrail-ready-policy-checker/src/test/java/ai/penguincoach/handlermethod/api/OperatorAuthorizationIntegrationTest.java), [API 인증](../frontend/legal-procedure-viewer/scripts/operator-auth.test.mjs), [React 로그인](../frontend/legal-procedure-viewer/scripts/operator-auth-components.test.mjs). 로컬 증거는 `output/operator-admin-auth/`의 browser-verification.json, verification.json, admin-audit.png, login-mobile.png에 보관한다(Git 제외).
 
 위 인가 검수 당시 사용자 서버는 자동 재시작하지 않았다. 이후 로컬 구동 작업에서 최신 JAR를8080으로 실행했고, 아래 디자인 검수에서도 새 인가 정책의 적용을 확인했다. 기존 통합 문서의 ‘운영자8개 API 공개’는 이전 검수 당시 기록이며 이 문서가 현행 계약이다.
 

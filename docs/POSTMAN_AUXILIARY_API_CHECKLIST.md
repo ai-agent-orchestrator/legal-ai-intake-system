@@ -37,7 +37,7 @@ For token-recording practice/pattern routes this produces `totalTokens=18` and p
 - [ ] Record Metric names/tags as Micrometer names; Prometheus names can differ. Use ADMIN Basic on `/actuator/metrics/{metricName}`.
 - [ ] For a metric-only practice route, do not use C17/C18 as proof of persistence; S05/Job is the path that writes Agent histories and conditional Incidents.
 
-For S05 or Job analysis, use the separate [AgentRiskAnalyzeRequest](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/dto/AgentRiskAnalyzeRequest.java) contract:
+For S05 or Job analysis, use the separate [AgentRiskAnalyzeRequest](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/dto/AgentRiskAnalyzeRequest.java) contract:
 
 ```json
 {
@@ -63,7 +63,7 @@ This safe fixture should add 11 prompt and 7 completion simulated tokens when an
 #### AgentPracticeController.run — Simulated run
 
 - API: `POST /api/agent/practice/run`
-- Code: [AgentPracticeController.run()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/AgentPracticeController.java:21) → `AgentPracticeService.run()`
+- Code: [AgentPracticeController.run()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/AgentPracticeController.java:21) → `AgentPracticeService.run()`
 - Cost / tokens: agent.cost.tokens (simulated)
 - Setup: Optional AgentPracticeRequest; omit the body or use {} for defaults.
 
@@ -75,7 +75,7 @@ This safe fixture should add 11 prompt and 7 completion simulated tokens when an
 #### AgentPracticeController.toolError — Simulated tool-error
 
 - API: `POST /api/agent/practice/tool-error`
-- Code: [AgentPracticeController.toolError()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/AgentPracticeController.java:26) → `AgentPracticeService.toolError()`
+- Code: [AgentPracticeController.toolError()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/AgentPracticeController.java:26) → `AgentPracticeService.toolError()`
 - Cost / tokens: agent.cost.tokens (simulated)
 - Setup: Optional AgentPracticeRequest; omit the body or use {} for defaults.
 
@@ -87,7 +87,7 @@ This safe fixture should add 11 prompt and 7 completion simulated tokens when an
 #### AgentPracticeController.retry — Simulated retry
 
 - API: `POST /api/agent/practice/retry`
-- Code: [AgentPracticeController.retry()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/AgentPracticeController.java:31) → `AgentPracticeService.retry()`
+- Code: [AgentPracticeController.retry()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/AgentPracticeController.java:31) → `AgentPracticeService.retry()`
 - Cost / tokens: agent.cost.tokens (simulated)
 - Setup: Optional AgentPracticeRequest; omit the body or use {} for defaults.
 
@@ -99,7 +99,7 @@ This safe fixture should add 11 prompt and 7 completion simulated tokens when an
 #### AgentPracticeController.approval — Simulated approval
 
 - API: `POST /api/agent/practice/approval`
-- Code: [AgentPracticeController.approval()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/AgentPracticeController.java:36) → `AgentPracticeService.approval()`
+- Code: [AgentPracticeController.approval()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/AgentPracticeController.java:36) → `AgentPracticeService.approval()`
 - Cost / tokens: agent.cost.tokens (simulated)
 - Setup: Optional AgentPracticeRequest; omit the body or use {} for defaults.
 
@@ -111,7 +111,7 @@ This safe fixture should add 11 prompt and 7 completion simulated tokens when an
 #### AgentPracticeController.policyViolation — Simulated policy-violation
 
 - API: `POST /api/agent/practice/policy-violation`
-- Code: [AgentPracticeController.policyViolation()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/AgentPracticeController.java:41) → `AgentPracticeService.policyViolation()`
+- Code: [AgentPracticeController.policyViolation()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/AgentPracticeController.java:41) → `AgentPracticeService.policyViolation()`
 - Cost / tokens: agent.cost.tokens (simulated)
 - Setup: Optional AgentPracticeRequest; omit the body or use {} for defaults.
 
@@ -123,7 +123,7 @@ This safe fixture should add 11 prompt and 7 completion simulated tokens when an
 #### AgentPracticeController.externalApi — Simulated external-api
 
 - API: `POST /api/agent/practice/external-api`
-- Code: [AgentPracticeController.externalApi()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/AgentPracticeController.java:46) → `AgentPracticeService.externalApi()`
+- Code: [AgentPracticeController.externalApi()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/AgentPracticeController.java:46) → `AgentPracticeService.externalApi()`
 - Cost / tokens: agent.cost.tokens (simulated)
 - Setup: Optional AgentPracticeRequest; omit the body or use {} for defaults.
 
@@ -135,7 +135,7 @@ This safe fixture should add 11 prompt and 7 completion simulated tokens when an
 #### AgentPracticeController.dbWrite — Simulated db-write
 
 - API: `POST /api/agent/practice/db-write`
-- Code: [AgentPracticeController.dbWrite()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/AgentPracticeController.java:51) → `AgentPracticeService.dbWrite()`
+- Code: [AgentPracticeController.dbWrite()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/AgentPracticeController.java:51) → `AgentPracticeService.dbWrite()`
 - Cost / tokens: agent.cost.tokens (simulated)
 - Setup: Optional AgentPracticeRequest; omit the body or use {} for defaults.
 
@@ -149,7 +149,7 @@ This safe fixture should add 11 prompt and 7 completion simulated tokens when an
 #### AgentRiskPatternController.policyViolationRetry — Simulated policy-violation-retry
 
 - API: `POST /api/agent/risk-patterns/policy-violation-retry`
-- Code: [AgentRiskPatternController.policyViolationRetry()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/AgentRiskPatternController.java:21) → `AgentRiskPatternService.policyViolationRetry()`
+- Code: [AgentRiskPatternController.policyViolationRetry()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/AgentRiskPatternController.java:21) → `AgentRiskPatternService.policyViolationRetry()`
 - Cost / tokens: agent.cost.tokens (simulated)
 - Setup: Optional AgentPracticeRequest; empty body uses the scenario defaults.
 
@@ -161,7 +161,7 @@ This safe fixture should add 11 prompt and 7 completion simulated tokens when an
 #### AgentRiskPatternController.toolErrorRetry — Simulated tool-error-retry
 
 - API: `POST /api/agent/risk-patterns/tool-error-retry`
-- Code: [AgentRiskPatternController.toolErrorRetry()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/AgentRiskPatternController.java:26) → `AgentRiskPatternService.toolErrorRetry()`
+- Code: [AgentRiskPatternController.toolErrorRetry()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/AgentRiskPatternController.java:26) → `AgentRiskPatternService.toolErrorRetry()`
 - Cost / tokens: agent.cost.tokens (simulated)
 - Setup: Optional AgentPracticeRequest; empty body uses the scenario defaults.
 
@@ -173,7 +173,7 @@ This safe fixture should add 11 prompt and 7 completion simulated tokens when an
 #### AgentRiskPatternController.externalApiPolicyViolation — Simulated external-api-policy-violation
 
 - API: `POST /api/agent/risk-patterns/external-api-policy-violation`
-- Code: [AgentRiskPatternController.externalApiPolicyViolation()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/AgentRiskPatternController.java:31) → `AgentRiskPatternService.externalApiPolicyViolation()`
+- Code: [AgentRiskPatternController.externalApiPolicyViolation()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/AgentRiskPatternController.java:31) → `AgentRiskPatternService.externalApiPolicyViolation()`
 - Cost / tokens: agent.cost.tokens (simulated)
 - Setup: Optional AgentPracticeRequest; empty body uses the scenario defaults.
 
@@ -185,7 +185,7 @@ This safe fixture should add 11 prompt and 7 completion simulated tokens when an
 #### AgentRiskPatternController.approvalRequiredRetry — Simulated approval-required-retry
 
 - API: `POST /api/agent/risk-patterns/approval-required-retry`
-- Code: [AgentRiskPatternController.approvalRequiredRetry()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/AgentRiskPatternController.java:36) → `AgentRiskPatternService.approvalRequiredRetry()`
+- Code: [AgentRiskPatternController.approvalRequiredRetry()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/AgentRiskPatternController.java:36) → `AgentRiskPatternService.approvalRequiredRetry()`
 - Cost / tokens: agent.cost.tokens (simulated)
 - Setup: Optional AgentPracticeRequest; empty body uses the scenario defaults.
 
@@ -199,7 +199,7 @@ This safe fixture should add 11 prompt and 7 completion simulated tokens when an
 #### AgentPolicyCheckController.policyCheck — Mock policy decision
 
 - API: `POST /api/agent/policy-check`
-- Code: [AgentPolicyCheckController.policyCheck()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/AgentPolicyCheckController.java:23) → `AgentPolicyCheckService.check()`
+- Code: [AgentPolicyCheckController.policyCheck()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/AgentPolicyCheckController.java:23) → `AgentPolicyCheckService.check()`
 - Cost / tokens: No token accounting
 - Setup: Optional AgentPracticeRequest; use userInput to select keyword rules.
 
@@ -214,7 +214,7 @@ This safe fixture should add 11 prompt and 7 completion simulated tokens when an
 #### AgentJobController.start — Start asynchronous Agent risk job
 
 - API: `POST /api/agent/jobs`
-- Code: [AgentJobController.start()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/AgentJobController.java:26) → `AgentJobService.start()`
+- Code: [AgentJobController.start()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/AgentJobController.java:26) → `AgentJobService.start()`
 - Cost / tokens: agent.cost.tokens during background analyze()
 - Setup: AgentRiskAnalyzeRequest body required; {} is accepted. Keep a fresh job fixture and baseline counts.
 
@@ -227,7 +227,7 @@ This safe fixture should add 11 prompt and 7 completion simulated tokens when an
 #### AgentJobController.findById — Job status and result
 
 - API: `GET /api/agent/jobs/{jobId}`
-- Code: [AgentJobController.findById()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/AgentJobController.java:31) → `AgentJobService.findById()`
+- Code: [AgentJobController.findById()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/AgentJobController.java:31) → `AgentJobService.findById()`
 - Cost / tokens: Read-only; no token increment
 - Setup: Use jobId from POST /api/agent/jobs.
 
@@ -238,7 +238,7 @@ This safe fixture should add 11 prompt and 7 completion simulated tokens when an
 #### AgentJobController.findRecent — Recent Job list
 
 - API: `GET /api/agent/jobs`
-- Code: [AgentJobController.findRecent()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/AgentJobController.java:36) → `AgentJobService.findRecent()`
+- Code: [AgentJobController.findRecent()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/AgentJobController.java:36) → `AgentJobService.findRecent()`
 - Cost / tokens: Read-only; no token increment
 - Setup: Create several Job fixtures; allow analysis to finish.
 
@@ -251,7 +251,7 @@ This safe fixture should add 11 prompt and 7 completion simulated tokens when an
 #### LegalIntakeController.analyze — Legacy rule-based readiness analysis
 
 - API: `POST /api/legal/intake/analyze`
-- Code: [LegalIntakeController.analyze()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalIntakeController.java:31) → `LegalIntakeDecisionService.analyze()`
+- Code: [LegalIntakeController.analyze()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalIntakeController.java:31) → `LegalIntakeDecisionService.analyze()`
 - Cost / tokens: No token accounting
 - Setup: JWT required; LegalIntakeAnalyzeRequest body; {} exercises defaults.
 
@@ -264,7 +264,7 @@ This safe fixture should add 11 prompt and 7 completion simulated tokens when an
 #### LegalIntakeController.history — Legacy readiness history
 
 - API: `GET /api/legal/intake/history`
-- Code: [LegalIntakeController.history()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalIntakeController.java:36) → `LegalIntakeQueryService.findRecent()`
+- Code: [LegalIntakeController.history()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalIntakeController.java:36) → `LegalIntakeQueryService.findRecent()`
 - Cost / tokens: Read-only; no token increment
 - Setup: Create records through the legacy analyze route; this GET is currently public.
 
@@ -275,7 +275,7 @@ This safe fixture should add 11 prompt and 7 completion simulated tokens when an
 #### LegalIntakeController.summary — Legacy readiness summary
 
 - API: `GET /api/legal/intake/summary`
-- Code: [LegalIntakeController.summary()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/LegalIntakeController.java:42) → `LegalIntakeQueryService.summarize()`
+- Code: [LegalIntakeController.summary()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/LegalIntakeController.java:42) → `LegalIntakeQueryService.summarize()`
 - Cost / tokens: Read-only; no token increment
 - Setup: Capture baseline and create one legacy analysis fixture.
 
@@ -288,7 +288,7 @@ This safe fixture should add 11 prompt and 7 completion simulated tokens when an
 #### ChatApiController.chat — Mock chat response
 
 - API: `POST /api/chat`
-- Code: [ChatApiController.chat()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/ChatApiController.java:22) → `ChatService.chat()`
+- Code: [ChatApiController.chat()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/ChatApiController.java:22) → `ChatService.chat()`
 - Cost / tokens: No token accounting
 - Setup: ChatRequest: userId, message, model are required strings.
 
@@ -299,7 +299,7 @@ This safe fixture should add 11 prompt and 7 completion simulated tokens when an
 #### MenuApiController.createMenu — Mock menu response
 
 - API: `POST /api/menus`
-- Code: [MenuApiController.createMenu()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/MenuApiController.java:22) → `MenuService.createMenu()`
+- Code: [MenuApiController.createMenu()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/MenuApiController.java:22) → `MenuService.createMenu()`
 - Cost / tokens: No token accounting
 - Setup: MenuCreateRequest: name, price>=1, categoryCode>=1, nonblank orderableStatus.
 
@@ -312,7 +312,7 @@ This safe fixture should add 11 prompt and 7 completion simulated tokens when an
 #### JpaTransactionPracticeController.create — Create persistent practice menu
 
 - API: `POST /api/transaction-practice/menus`
-- Code: [JpaTransactionPracticeController.create()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/JpaTransactionPracticeController.java:26) → `JpaTransactionPracticeService.create()`
+- Code: [JpaTransactionPracticeController.create()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/JpaTransactionPracticeController.java:26) → `JpaTransactionPracticeService.create()`
 - Cost / tokens: No token accounting
 - Setup: PracticeMenuCreateRequest, e.g. {"name":"before","price":1000}.
 
@@ -323,7 +323,7 @@ This safe fixture should add 11 prompt and 7 completion simulated tokens when an
 #### JpaTransactionPracticeController.find — Read persistent practice menu
 
 - API: `GET /api/transaction-practice/menus/{id}`
-- Code: [JpaTransactionPracticeController.find()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/JpaTransactionPracticeController.java:31) → `JpaTransactionPracticeService.find()`
+- Code: [JpaTransactionPracticeController.find()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/JpaTransactionPracticeController.java:31) → `JpaTransactionPracticeService.find()`
 - Cost / tokens: No token accounting
 - Setup: Use practiceMenuId from the practice POST.
 
@@ -334,7 +334,7 @@ This safe fixture should add 11 prompt and 7 completion simulated tokens when an
 #### JpaTransactionPracticeController.goodUpdate — Transactional dirty-checking update
 
 - API: `PATCH /api/transaction-practice/menus/{id}/good`
-- Code: [JpaTransactionPracticeController.goodUpdate()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/JpaTransactionPracticeController.java:36) → `JpaTransactionPracticeService.goodUpdate()`
+- Code: [JpaTransactionPracticeController.goodUpdate()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/JpaTransactionPracticeController.java:36) → `JpaTransactionPracticeService.goodUpdate()`
 - Cost / tokens: No token accounting
 - Setup: Existing practiceMenuId; body {"name":"after-good"}.
 
@@ -345,7 +345,7 @@ This safe fixture should add 11 prompt and 7 completion simulated tokens when an
 #### JpaTransactionPracticeController.badUpdate — Nontransactional update demonstration
 
 - API: `PATCH /api/transaction-practice/menus/{id}/bad`
-- Code: [JpaTransactionPracticeController.badUpdate()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/JpaTransactionPracticeController.java:42) → `JpaTransactionPracticeService.badUpdate()`
+- Code: [JpaTransactionPracticeController.badUpdate()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/JpaTransactionPracticeController.java:42) → `JpaTransactionPracticeService.badUpdate()`
 - Cost / tokens: No token accounting
 - Setup: Existing separate practiceMenuId; record the old name; body {"name":"after-bad"}.
 
@@ -358,7 +358,7 @@ This safe fixture should add 11 prompt and 7 completion simulated tokens when an
 #### NPlusOnePracticeController.createSampleData — Reset N+1 practice fixtures
 
 - API: `POST /api/n-plus-one-practice/sample-data`
-- Code: [NPlusOnePracticeController.createSampleData()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/NPlusOnePracticeController.java:20) → `NPlusOnePracticeService.createSampleData()`
+- Code: [NPlusOnePracticeController.createSampleData()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/NPlusOnePracticeController.java:20) → `NPlusOnePracticeService.createSampleData()`
 - Cost / tokens: No token accounting
 - Setup: Destructive fixture endpoint: use only the intended practice database/tables.
 
@@ -369,7 +369,7 @@ This safe fixture should add 11 prompt and 7 completion simulated tokens when an
 #### NPlusOnePracticeController.badFindAll — Lazy-loading query demonstration
 
 - API: `GET /api/n-plus-one-practice/bad`
-- Code: [NPlusOnePracticeController.badFindAll()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/NPlusOnePracticeController.java:25) → `NPlusOnePracticeService.badFindAll()`
+- Code: [NPlusOnePracticeController.badFindAll()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/NPlusOnePracticeController.java:25) → `NPlusOnePracticeService.badFindAll()`
 - Cost / tokens: No token accounting
 - Setup: Run the sample-data reset intentionally; capture request-scoped SQL/DB query evidence.
 
@@ -380,7 +380,7 @@ This safe fixture should add 11 prompt and 7 completion simulated tokens when an
 #### NPlusOnePracticeController.goodFindAll — Join-fetch query demonstration
 
 - API: `GET /api/n-plus-one-practice/good`
-- Code: [NPlusOnePracticeController.goodFindAll()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/NPlusOnePracticeController.java:30) → `NPlusOnePracticeService.goodFindAll()`
+- Code: [NPlusOnePracticeController.goodFindAll()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/NPlusOnePracticeController.java:30) → `NPlusOnePracticeService.goodFindAll()`
 - Cost / tokens: No token accounting
 - Setup: Use the same fixture dataset as the bad route; isolate/clear cache when comparing.
 
@@ -393,7 +393,7 @@ This safe fixture should add 11 prompt and 7 completion simulated tokens when an
 #### ApiStatusController.status — Application status DTO
 
 - API: `GET /api/status`
-- Code: [ApiStatusController.status()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/ApiStatusController.java:12)
+- Code: [ApiStatusController.status()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/ApiStatusController.java:12)
 - Cost / tokens: No token accounting
 - Setup: No body; public application route.
 
@@ -404,7 +404,7 @@ This safe fixture should add 11 prompt and 7 completion simulated tokens when an
 #### ObservabilityGuideController.guide — Static observability guide
 
 - API: `GET /api/observability/guide`
-- Code: [ObservabilityGuideController.guide()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/ObservabilityGuideController.java:14)
+- Code: [ObservabilityGuideController.guide()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/ObservabilityGuideController.java:14)
 - Cost / tokens: No token accounting
 - Setup: No body; prepare X-Trace-Id for a separate /api/chat request.
 
@@ -415,7 +415,7 @@ This safe fixture should add 11 prompt and 7 completion simulated tokens when an
 #### SecurityObservabilityGuideController.guide — Static Agent security guide
 
 - API: `GET /api/security-observability/guide`
-- Code: [SecurityObservabilityGuideController.guide()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/SecurityObservabilityGuideController.java:14)
+- Code: [SecurityObservabilityGuideController.guide()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/SecurityObservabilityGuideController.java:14)
 - Cost / tokens: No token accounting
 - Setup: No body; use the listed mock policy/risk-pattern endpoints as separate tests.
 
@@ -425,7 +425,7 @@ This safe fixture should add 11 prompt and 7 completion simulated tokens when an
 
 ## Additional Actuator request patterns — 4, no API IDs
 
-Configured exposure: `management.endpoints.web.exposure.include=health,info,metrics,prometheus`. C16 covers Prometheus. Security comes from [SecurityConfig.actuatorSecurity()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/config/SecurityConfig.java:44); no application business Controller is involved.
+Configured exposure: `management.endpoints.web.exposure.include=health,info,metrics,prometheus`. C16 covers Prometheus. Security comes from [SecurityConfig.actuatorSecurity()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/config/SecurityConfig.java:44); no application business Controller is involved.
 
 ### Health
 
@@ -465,7 +465,7 @@ Base URL: `guardrails.base-url` / `NEMO_GUARDRAILS_URL`, default `http://localho
 ### Input adapter
 
 - API: `POST /v1/input-rails/check` on the NeMo base URL.
-- Code consumer: [NemoInputGuardrailClient.check()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/guardrail/NemoInputGuardrailClient.java).
+- Code consumer: [NemoInputGuardrailClient.check()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/guardrail/NemoInputGuardrailClient.java).
 - [ ] Send `{"messages":[{"role":"user","content":"민사"}]}`; verify status/content/rail and optional usage.prompt_tokens/completion_tokens.
 - [ ] Compare PASSED/MODIFIED/blocked responses with S03; test valid reported zero versus unavailable/invalid usage using a controlled adapter.
 - [ ] Verify timeout/error/empty-body behavior through S03 and `CostedGuardrailService`; direct remote calls bypass the application's reservation wrapper.
@@ -473,7 +473,7 @@ Base URL: `guardrails.base-url` / `NEMO_GUARDRAILS_URL`, default `http://localho
 ### Output adapter
 
 - API: `POST /v1/output-rails/check` on the NeMo base URL.
-- Code consumer: [NemoOutputGuardrailClient.check()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/guardrail/NemoOutputGuardrailClient.java).
+- Code consumer: [NemoOutputGuardrailClient.check()](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/guardrail/NemoOutputGuardrailClient.java).
 - [ ] Send `{"messages":[{"role":"assistant","content":"안내"}]}`; verify status/content/rail and optional aggregate usage.
 - [ ] Compare allowed/modified/blocked results with S04; check that local output rejection in the application avoids this remote call.
 - [ ] The direct adapter request can still incur provider cost but does not run the application's `AiCostControlService`. Verify application budget accounting by calling S04, not by counting a direct adapter call as a ledger transaction.
@@ -482,4 +482,4 @@ Base URL: `guardrails.base-url` / `NEMO_GUARDRAILS_URL`, default `http://localho
 
 A stock Postman body cannot force a provider to omit usage, guarantee an SSE timeout race, make a Job fail in the DB layer, or prove synchronized concurrency. Use a controllable adapter / isolated configuration / automated fixture and record that run mode. Current missing-ID and validation behavior must be measured as implemented; do not replace an unconverted 500 with a desired 404 in the evidence.
 
-Source families: [AgentPracticeService](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/AgentPracticeService.java) · [AgentRiskPatternService](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/AgentRiskPatternService.java) · [AgentRiskDecisionService](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/AgentRiskDecisionService.java) · [AgentJobService](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/AgentJobService.java) · [AgentMetricRecorder](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/support/AgentMetricRecorder.java) · [JpaTransactionPracticeService](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/JpaTransactionPracticeService.java) · [NPlusOnePracticeService](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/NPlusOnePracticeService.java).
+Source families: [AgentPracticeService](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/AgentPracticeService.java) · [AgentRiskPatternService](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/AgentRiskPatternService.java) · [AgentRiskDecisionService](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/AgentRiskDecisionService.java) · [AgentJobService](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/AgentJobService.java) · [AgentMetricRecorder](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/support/AgentMetricRecorder.java) · [JpaTransactionPracticeService](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/JpaTransactionPracticeService.java) · [NPlusOnePracticeService](C:/myLectureWs/legal-ai-intake-security-server/backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/NPlusOnePracticeService.java).

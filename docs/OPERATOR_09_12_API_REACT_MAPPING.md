@@ -74,9 +74,9 @@
 
 ### 인증·CORS 대조
 
-[SecurityConfig](../backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/config/SecurityConfig.java)는 C16을 ADMIN Basic으로 보호한다. 반면 **현재 C12~C15·C17~C20은 `/api/** permitAll`에 들어간다.** 운영자 사이드바와 URL 분리는 서버 권한 검증이 아니다. 이번 구현에서는 기존 서버 인증 정책을 바꾸지 않았으며 관리자 보호 완료로 표시하지 않는다.
+[SecurityConfig](../backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/config/SecurityConfig.java)는 C16을 ADMIN Basic으로 보호한다. 반면 **현재 C12~C15·C17~C20은 `/api/** permitAll`에 들어간다.** 운영자 사이드바와 URL 분리는 서버 권한 검증이 아니다. 이번 구현에서는 기존 서버 인증 정책을 바꾸지 않았으며 관리자 보호 완료로 표시하지 않는다.
 
-[WebMvcConfig](../backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/config/WebMvcConfig.java)는 API의 GET·POST·PATCH·OPTIONS, Actuator의 GET·OPTIONS와 Authorization 헤더를 허용한다. 현재 Origin 정책은 와일드카드다. 프런트는 `credentials: include`나 프록시로 권한을 우회하지 않고 Spring Boot에 직접 요청한다. C16 Basic만 해당 요청에 넣으며 다른 API로 전달하지 않는다.
+[WebMvcConfig](../backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/config/WebMvcConfig.java)는 API의 GET·POST·PATCH·OPTIONS, Actuator의 GET·OPTIONS와 Authorization 헤더를 허용한다. 현재 Origin 정책은 와일드카드다. 프런트는 `credentials: include`나 프록시로 권한을 우회하지 않고 Spring Boot에 직접 요청한다. C16 Basic만 해당 요청에 넣으며 다른 API로 전달하지 않는다.
 
 ## ③ React 구현
 
@@ -229,10 +229,10 @@ flowchart LR
 | 취소·조회 상태 관리 | [useResource.js](../frontend/legal-procedure-viewer/src/operator/useResource.js) |
 | 반응형·헤더 크롭 | [operator.css](../frontend/legal-procedure-viewer/src/operator/operator.css) |
 | 승인 초안의 공통 레이아웃·차트·카드 색상 | [operator-draft.css](../frontend/legal-procedure-viewer/src/operator/operator-draft.css) · [Icon.jsx](../frontend/legal-procedure-viewer/src/operator/Icon.jsx) |
-| C12·C14 | [AdminDashboardController](../backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/AdminDashboardController.java) → [AdminDashboardService](../backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/AdminDashboardService.java) |
-| C13 | [MarketingDashboardController](../backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/MarketingDashboardController.java) → [MarketingDashboardService](../backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/MarketingDashboardService.java) |
-| C15·C17 | [AgentRiskHistoryController](../backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/AgentRiskHistoryController.java) → [AgentRiskHistoryQueryService](../backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/AgentRiskHistoryQueryService.java) |
-| C18~C20 | [RiskIncidentController](../backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/api/RiskIncidentController.java) → [RiskIncidentService](../backend/guardrail-ready-policy-checker/src/main/java/com/ohgiraffers/handlermethod/service/RiskIncidentService.java) |
+| C12·C14 | [AdminDashboardController](../backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/AdminDashboardController.java) → [AdminDashboardService](../backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/AdminDashboardService.java) |
+| C13 | [MarketingDashboardController](../backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/MarketingDashboardController.java) → [MarketingDashboardService](../backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/MarketingDashboardService.java) |
+| C15·C17 | [AgentRiskHistoryController](../backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/AgentRiskHistoryController.java) → [AgentRiskHistoryQueryService](../backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/AgentRiskHistoryQueryService.java) |
+| C18~C20 | [RiskIncidentController](../backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/api/RiskIncidentController.java) → [RiskIncidentService](../backend/guardrail-ready-policy-checker/src/main/java/ai/penguincoach/handlermethod/service/RiskIncidentService.java) |
 
 ## 실행·검증
 
